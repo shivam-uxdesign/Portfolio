@@ -551,6 +551,30 @@ details.under summary:hover{color:#8fdcde}
   .nf-rails{grid-template-columns:1fr}
   .nf-moves svg .t{font-size:20px}
 }
+/* mobile: a section strip, 44 px targets, peek-size screens, a brighter hero */
+.secnav{display:none}
+@media (max-width:820px){
+  .secnav{display:flex;gap:8px;position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:25;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px max(16px,env(safe-area-inset-left,0px));background:rgba(10,10,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent 100%)}
+  .secnav::-webkit-scrollbar{display:none}
+  .secnav a{flex:none;scroll-snap-align:center;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--body);text-decoration:none;font:500 14px/1 var(--sans);white-space:nowrap}
+  .secnav a[aria-current="true"]{background:var(--teal-fill);border-color:var(--teal);color:var(--text)}
+  main section[id]{scroll-margin-top:calc(56px + 60px + env(safe-area-inset-top,0px))}
+}
+@media (max-width:820px),(pointer:coarse){
+  .top nav a.keep,.brand{min-height:44px;display:inline-flex;align-items:center}
+  .nf-tab,.seg button{min-height:44px;padding-inline:16px}
+  details.under summary{min-height:44px}
+  .soundBtn{min-height:44px}
+  input[type=range]{min-height:44px}
+}
+@media (max-width:960px){
+  /* the screen under each ride card shows its top part and fades out, so a phone visit isn't eight full screens tall */
+  .ch .chPhoneInline .phone.sm{max-width:260px;aspect-ratio:390/500;border-bottom-width:0;border-bottom-left-radius:0;border-bottom-right-radius:0;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}
+  .ch .chPhoneInline .phone.sm .ui{padding-top:34px}
+}
+.heroVid{opacity:.62}
+.heroMedia::after{background:linear-gradient(90deg,rgba(10,10,11,.82) 0%,rgba(10,10,11,.4) 58%,rgba(10,10,11,.1) 100%)}
+@media (max-width:900px){.heroMedia::after{background:linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,.5) 40%,rgba(10,10,11,.88) 100%)}}
 /* in testing */
 .testing{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;background:#1B1740;color:#A5A1FF;font:600 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
 .testing::before{content:"";width:6px;height:6px;border-radius:50%;background:#A5A1FF}
@@ -591,6 +615,10 @@ details.under summary:hover{color:#8fdcde}
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <main id="top">
+
+<nav class="secnav" id="secnav" aria-label="Jump to a section">
+  <a href="#ride">One ride</a><a href="#studio">Studio</a><a href="#problems">Hard problems</a><a href="#keep-moving">No foot down</a><a href="#testing">In testing</a><a href="#riders">Riders</a><a href="#economics">Business</a><a href="#built">How it got built</a>
+</nav>
 
 <!-- HERO -->
 <section class="hero" aria-labelledby="hero-h">
@@ -1709,5 +1737,29 @@ details.under summary:hover{color:#8fdcde}
   function est() { var r = $('nfpR'), e = EST[+r.value]; $('nfpTime').textContent = e[0]; $('nfpKm').textContent = e[2]; $('nfpFacts').textContent = e[3]; r.setAttribute('aria-valuetext', e[1] + ', ' + e[0] + ', ' + e[2]); }
   $('nfpR').addEventListener('input', est);
   setMode(2); ex(0);
+})();
+</script>
+<script>
+// Mobile section strip: mark the section in view and keep its chip in sight. Inline ride videos play only while on screen.
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav = document.getElementById('secnav');
+  if (nav && 'IntersectionObserver' in window) {
+    var chips = {}; nav.querySelectorAll('a').forEach(function (a) { chips[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      Object.keys(chips).forEach(function (k) { chips[k].removeAttribute('aria-current'); });
+      var c = chips[e.target.id]; if (!c) return;
+      c.setAttribute('aria-current', 'true');
+      if (nav.offsetParent !== null) nav.scrollTo({ left: c.offsetLeft - (nav.clientWidth - c.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    }); }, { rootMargin: '-30% 0px -60% 0px' });
+    Object.keys(chips).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  var vids = document.querySelectorAll('.chPhoneInline video');
+  vids.forEach(function (v) { v.removeAttribute('autoplay'); v.preload = 'none'; });
+  if ('IntersectionObserver' in window && !reduce) {
+    var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) v.play().catch(function () {}); else v.pause(); }); }, { threshold: 0.35 });
+    vids.forEach(function (v) { vio.observe(v); });
+  }
 })();
 </script>
