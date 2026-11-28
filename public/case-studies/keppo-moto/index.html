@@ -670,113 +670,78 @@ details.under summary:hover{color:#8fdcde}
         <article class="ch" data-layer="0">
           <div class="time">5:58 a.m. · Before you ride</div>
           <h3>One slide, and it's recording.</h3>
-          <p>Home checks what matters before you leave: crash alerts on, two contacts set, the HUD allowed, the battery. Slide to ride, or start from a widget or "Hey Google". A 3-second countdown with Cancel, then it's hands-off.</p>
+          <p>Home checks what matters before you leave: crash alerts on, contacts set, the battery. Slide to ride, or start from a widget or "Hey Google". A 3-second countdown with Cancel, then it's hands-off.</p>
           <details class="under"><summary>How it works</summary><ul>
             <li>A foreground service keeps GPS and sensors running with the screen off.</li>
-            <li>Samples and events are written every 2 s, so a ride cut short by a crash or a killed app is offered back on Home.</li>
-            <li>Battery forecast from the last 10 min of drain; warns once each at 30%, 15% and under 20 min left.</li>
+            <li>Samples are saved every 2 s, so a ride cut short by a crash or a killed app is offered back on Home.</li>
           </ul></details>
           <div class="chPhoneInline"><div class="phone sm"><img src="img/home-before-you-ride.webp" alt="Home: ready to ride, Moments, Film when I speak and Keep moving on" loading="lazy"></div></div>
         </article>
 
         <article class="ch" data-layer="1">
           <div class="time">6:04 a.m. · Riding</div>
-          <h3>An instrument card floating over Maps.</h3>
-          <p>The HUD sits on top of whatever app you ride with: speed, gear and revs, lean, whether it's filming, and three mic bars that prove the helmet mic hears you before you need it.</p>
+          <h3>An instrument card over Maps.</h3>
+          <p>Speed, gear, revs, lean, whether it's filming, and three mic bars that prove the helmet mic hears you before you need it.</p>
           <details class="under"><summary>How it works</summary><ul>
             <li>Lean from the gyroscope, kept honest by physics: in a turn it's pulled toward atan(v·ω / g), standing still toward gravity.</li>
-            <li>The mount is learned while riding: on straight, steady stretches the average pull is gravity in the phone's own frame.</li>
-            <li>Gear worked out from an OBD adapter's revs and the GPS speed; revs read fast, everything else slowly.</li>
+            <li>The mount is learned while riding, from straight, steady stretches.</li>
+            <li>Gear comes from an OBD adapter's revs and the GPS speed.</li>
           </ul></details>
-          <p class="why"><b>Decision:</b> the HUD shows mic levels, not just "recording". If the mic is dead you find out at the start of the ride, not after it.</p>
+          <p class="why"><b>Decision:</b> the HUD shows mic levels, not just "recording". A dead mic is found at the start of the ride, not after it.</p>
           <div class="chPhoneInline"><div class="phone sm"><video src="media/R5-hud-over-app.mp4" poster="img/hud.webp" autoplay muted loop playsinline preload="metadata" aria-label="The floating HUD over Google Maps during a demo ride"></video></div></div>
         </article>
 
         <article class="ch" data-layer="2">
-          <div class="time">6:31 a.m. · Hard braking</div>
-          <h3>The moment you braked hard is already saved.</h3>
-          <p>An auto cuts across at a signal. You brake at 0.6 g. The clip from just before, through the stop, is kept with the speed, lean and braking drawn on it, ready to share.</p>
+          <div class="time">6:31 a.m. · Moments</div>
+          <h3>The good bits film themselves.</h3>
+          <p>An auto cuts across at a signal and you brake at 0.6 g. Or you say something worth keeping into the helmet mic. Either way the clip is already saved, with the 11 seconds before it, and your words are written out after the ride.</p>
           <details class="under"><summary>How it works</summary><ul>
-            <li>The camera keeps the last seconds in memory; a 0.5 g brake, a lean past your own setting or your voice saves them plus what follows.</li>
-            <li>Clips under 5 s apart are joined after the ride, so one moment isn't three files.</li>
+            <li>The camera keeps the last seconds in memory. A 0.5 g brake, a lean past your own setting or your voice saves them, plus what follows.</li>
+            <li>A small speech model on the phone (Silero) scores how voice-like a sound is; the bar rises in wind.</li>
+            <li>Clips under 5 s apart are joined, so one moment isn't three files.</li>
           </ul></details>
-          <p class="why"><b>Decision:</b> a lean past your own setting counts too, so a great corner is kept like a hard stop. Each clip is tagged on the phone for free.</p>
-          <div class="chPhoneInline"><div class="phone sm"><img src="img/share-hud.webp" alt="A moment shared with the HUD overlay" loading="lazy"></div></div>
-        </article>
-
-        <article class="ch" data-layer="3">
-          <div class="time">6:47 a.m. · You say something</div>
-          <h3>Say it, and it's already filmed.</h3>
-          <!-- TODO: a real line Shivam said on a ride -->
-          <p>You say something worth keeping into the helmet mic. That's a moment too: "Film when I speak" starts a video that already includes the 11 seconds before you spoke.</p>
-          <details class="under"><summary>How it works</summary><ul>
-            <li>About 20 slices of sound a second, each checked in the voice range (300 Hz–3.4 kHz) against the quietest 10% of the last 8 s.</li>
-            <li>A small speech model on the phone (Silero) scores how voice-like it is; the bar drops in wind.</li>
-            <li>With two mics, your voice lifts the helmet mic over the engine mic; wind and traffic lift both.</li>
-          </ul></details>
-          <p class="why"><b>Decision:</b> speaking starts filming only after a full second of voice. Any shorter and every horn and gear change becomes a clip.</p>
+          <p class="why"><b>Decision:</b> speaking starts filming only after a full second of voice. Any shorter and every horn becomes a clip.</p>
           <div class="chPhoneInline"><div class="phone sm"><img src="media/screens/moment.webp" alt="A moment: the clip, what you said written out, the voice and engine sound, and tags" loading="lazy"></div></div>
         </article>
 
-        <article class="ch" data-layer="4">
-          <div class="time">7:12 a.m. · Jam ahead <span class="testing">In testing</span></div>
-          <h3>A jam in 500 m, and a clearer road on the left.</h3>
-          <p>With Keep moving on, Google's navigation guides you while Keppo watches the traffic ahead. It warns on screen at 1.5 km and 500 m. Take your own left and Google re-plans for free; otherwise a clearer road is offered for 5 seconds, with no tap needed either way.</p>
-          <details class="under"><summary>How it works</summary><ul>
-            <li>Routes scored by jammed, slow and unknown metres, traffic lights from OpenStreetMap, and how you actually moved on each 100 m before.</li>
-            <li>Warnings come from traffic data already on screen, for free. A new route request (about ₹1.3) is the last resort.</li>
-          </ul></details>
-          <p class="why"><b>Decision:</b> silent. No voice, no vibration: the phone is on a mount, so warnings are an amber banner and a thin coloured edge.</p>
-          <div class="chPhoneInline"><div class="phone sm"><img src="img/c2-jam.webp" alt="Directions with the amber jam warning under Google's turn banner" loading="lazy"></div></div>
-        </article>
-
-        <article class="ch" data-layer="5">
+        <article class="ch" data-layer="3">
           <div class="time">7:40 a.m. · Fuel stop</div>
           <h3>It noticed the pump, and logged the fill.</h3>
-          <p>You stop for six minutes at a fuel station and pay by card. A notification: "Saved fill · ₹500 · 4.6 L at ₹103.44", with Undo. The bike's km per litre updates.</p>
+          <p>You stop for six minutes at a fuel station and pay by card. A notification: "Saved fill · ₹500 · 4.6 L", with Undo. The bike's km per litre updates.</p>
           <details class="under"><summary>How it works</summary><ul>
             <li>A stop of 1–15 min at a pump, tolerant of creeping forward in the queue and of losing GPS under the canopy.</li>
             <li>The card payment's SMS is read on the phone only, matched to the stop, and never leaves it.</li>
           </ul></details>
-          <p class="why"><b>Decision:</b> save first, offer Undo. Asking "did you fill up?" means a tap at a pump with gloves on; a wrong guess costs one tap later.</p>
+          <p class="why"><b>Decision:</b> save first, offer Undo. Asking "did you fill up?" means a tap at a pump with gloves on.</p>
           <div class="chPhoneInline"><div class="phone sm"><div class="ui" data-ui="fuel"></div></div></div>
         </article>
 
-        <article class="ch" data-layer="6">
-          <div class="time">7:58 a.m. · Chai stop</div>
-          <h3>A break isn't a red light.</h3>
-          <p>You pull over for chai. The ride counts a break, not a stop at a signal, so your riding time and average speed stay honest.</p>
+        <article class="ch" data-layer="4">
+          <div class="time">8:15 a.m. · Arrived</div>
+          <h3>Breaks don't count, and arriving saves the ride.</h3>
+          <p>At the café the ride counts a break, not a stop at a signal, so riding time and average speed stay honest. A routine you set once ends the ride when you arrive. The summary is ready: route, lean, braking, every moment on the map.</p>
           <details class="under"><summary>How it works</summary><ul>
             <li>A stop becomes a break when the phone leaves its mount or the engine is off for a minute.</li>
-          </ul></details>
-          <p class="why"><b>Decision:</b> a break never ends a ride by itself. Losing the end of a ride is worse than a long one.</p>
-          <div class="chPhoneInline"><div class="phone sm"><div class="ui" data-ui="pause"></div></div></div>
-        </article>
-
-        <article class="ch" data-layer="7">
-          <div class="time">8:15 a.m. · Arrived</div>
-          <h3>Arrive, and the ride saves itself.</h3>
-          <p>A routine you set once ends the ride when you reach the café, and saves it. The summary is ready: route, lean, braking, every moment on the map.</p>
-          <details class="under"><summary>How it works</summary><ul>
             <li>Routines run when a ride starts and when it ends: you choose when, and what they do.</li>
           </ul></details>
+          <p class="why"><b>Decision:</b> a break never ends a ride by itself. Losing the end of a ride is worse than a long one.</p>
           <div class="chPhoneInline"><div class="phone sm"><img src="media/04-ride-summary.webp" alt="Ride saved: the summary with distance, time, speeds, the route map and ride dynamics" loading="lazy"></div></div>
         </article>
 
-        <article class="ch" data-layer="8">
-          <div class="time">8:20 a.m. · Replay<span class="watch" style="color:var(--muted)"><span class="dot" style="background:var(--muted)"></span>Ride saved</span></div>
+        <article class="ch" data-layer="5">
+          <div class="time">8:20 a.m. · Replay</div>
           <h3>Ride it again, in 3D.</h3>
-          <p>Open the ride and the route plays back over a 3D city: the bike leans into each turn, and the speed chart and every brake, lean and acceleration follow along underneath. Tap a moment on the chart and the map jumps there.</p>
+          <p>The route plays back over a 3D city: the bike leans into each turn, and every brake, lean and acceleration follows along. Tap a moment on the chart and the map jumps there.</p>
           <details class="under"><summary>How it works</summary><ul>
             <li>The replay is drawn from the samples saved every 2 s, not from video, so it works for every ride, filmed or not.</li>
-            <li>Lean and g-force come from the phone's own sensors; the page says so, because they're estimates, not certified measurements.</li>
+            <li>Lean and g-force come from the phone's sensors and are labelled estimates.</li>
           </ul></details>
-          <p class="why"><b>Decision:</b> the replay is the summary, not a bonus feature. Numbers are easier to trust when you can watch the bike do them.</p>
+          <p class="why"><b>Decision:</b> the replay is the summary, not a bonus. Numbers are easier to trust when you can watch the bike do them.</p>
           <div class="chPhoneInline"><div class="mapClip"><video src="media/05c-replay-3d.mp4" poster="media/05c-replay-3d-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="The ride replaying in 3D: the bike leaning through the turns over the city"></video></div></div>
         </article>
 
-        <article class="ch" data-layer="9">
-          <div class="time">7:30 p.m. · At home<span class="watch" style="color:var(--muted)"><span class="dot" style="background:var(--muted)"></span>Ride saved</span></div>
+        <article class="ch" data-layer="6">
+          <div class="time">7:30 p.m. · At home</div>
           <h3>A Reel is waiting.</h3>
           <p>While you had dinner, Studio read the ride. Only the clips where you were talking go to Gemini to be written down, and only their sound: the video never leaves the phone. Fewer, smaller requests are what keep AI affordable.</p>
           <details class="under"><summary>How it works</summary><ul>
@@ -785,18 +750,17 @@ details.under summary:hover{color:#8fdcde}
             <li>Up to 8 clips share one request (4 on mobile data), because the free allowance counts requests, not minutes. A clip is never sent twice.</li>
             <li>Hearing words goes to the cheaper lite models first; the main model only writes the scripts.</li>
           </ul></details>
-          <p class="why"><b>Decision:</b> AI only with consent, and the rider's words come first. Ideas are built around what you said, not generic "epic ride" edits.</p>
+          <p class="why"><b>Decision:</b> AI only with consent, and the rider's words come first.</p>
           <div class="chPhoneInline"><div class="phone sm"><img src="media/screens/your-reels.webp" alt="Your Reels: three ready to watch, the series with its next episode, and every Reel marked ready or draft" loading="lazy"></div></div>
         </article>
 
-        <article class="ch" data-layer="10" style="border-color:rgba(244,63,94,.35)">
-          <div class="time" style="color:var(--err)">If it had gone wrong<span class="watch" style="color:var(--err)"><span class="dot" style="background:var(--err)"></span>Crash detected</span></div>
+        <article class="ch" data-layer="7" style="border-color:rgba(244,63,94,.35)">
+          <div class="time" style="color:var(--err)">If it had gone wrong · Crash detected</div>
           <h3>"Are you OK?" Then your people know where you are.</h3>
           <p>A full-screen alert over the lock screen counts down 30 seconds with one big I'm OK. If you don't answer, your contacts get an SMS with your location.</p>
           <details class="under"><summary>How it works</summary><ul>
             <li>An impact over 4 g while moving over 15 km/h, or a slide past 60° of lean; then the bike stays down or still.</li>
-            <li>SMS, not internet: tried again every 30 s when there's no signal.</li>
-            <li>No GPS fix yet? The last known place goes out, with how old it is.</li>
+            <li>SMS, not internet: tried again every 30 s when there's no signal. No GPS fix yet? The last known place goes out, with its age.</li>
             <li>Who gets the text, and your medical info, are set once in Safety.</li>
           </ul></details>
           <p class="why"><b>Decision:</b> free, on by default, no account. Safety is never behind the paywall.</p>
@@ -808,16 +772,13 @@ details.under summary:hover{color:#8fdcde}
       <div class="rideSticky">
         <div class="phone" id="ridePhone">
           <div class="layer"><img src="img/home-before-you-ride.webp" alt="Home: Before you ride, ready to ride, Moments, Film when I speak and Keep moving on"></div>
-          <div class="layer" aria-hidden="true"><video src="media/R5-hud-over-app.mp4" poster="img/hud.webp" muted loop playsinline preload="metadata" aria-label="The floating HUD over Google Maps during a demo ride"></video></div>
-          <div class="layer" aria-hidden="true"><img src="img/share-hud.webp" alt="A moment with the HUD overlay: 72 km/h, 38 degrees lean"></div>
+          <div class="layer" aria-hidden="true"><video src="media/R5-hud-over-app.mp4" poster="img/hud.webp" muted loop playsinline preload="none" aria-label="The floating HUD over Google Maps during a demo ride"></video></div>
           <div class="layer" aria-hidden="true"><img src="media/screens/moment.webp" alt="A moment: the clip, what you said written out, the voice and engine sound, and tags" loading="lazy"></div>
-          <div class="layer" aria-hidden="true"><img src="img/c2-jam.webp" alt="Directions with the amber jam warning under Google's turn banner"></div>
           <div class="layer" aria-hidden="true"><div class="ui" data-ui="fuel"></div></div>
-          <div class="layer" aria-hidden="true"><div class="ui" data-ui="pause"></div></div>
-          <div class="layer" aria-hidden="true"><img src="media/04-ride-summary.webp" alt="Ride saved: the summary with distance, time, speeds, the route map and ride dynamics"></div>
-          <div class="layer" aria-hidden="true"><div class="mapOnly"><video src="media/05c-replay-3d.mp4" poster="media/05c-replay-3d-poster.webp" muted loop playsinline preload="metadata" aria-label="The ride replaying in 3D: the bike leaning through the turns over the city"></video></div></div>
-          <div class="layer" aria-hidden="true"><img src="media/screens/your-reels.webp" alt="Your Reels: three ready to watch, the series with its next episode, and every Reel marked ready or draft"></div>
-          <div class="layer" aria-hidden="true"><img src="img/crash-countdown.webp" alt="Crash alert counting down 21 seconds"></div>
+          <div class="layer" aria-hidden="true"><img src="media/04-ride-summary.webp" alt="Ride saved: the summary with distance, time, speeds, the route map and ride dynamics" loading="lazy"></div>
+          <div class="layer" aria-hidden="true"><div class="mapOnly"><video src="media/05c-replay-3d.mp4" poster="media/05c-replay-3d-poster.webp" muted loop playsinline preload="none" aria-label="The ride replaying in 3D: the bike leaning through the turns over the city"></video></div></div>
+          <div class="layer" aria-hidden="true"><img src="media/screens/your-reels.webp" alt="Your Reels: three ready to watch, the series with its next episode, and every Reel marked ready or draft" loading="lazy"></div>
+          <div class="layer" aria-hidden="true"><img src="img/crash-countdown.webp" alt="Crash alert counting down 21 seconds" loading="lazy"></div>
         </div>
         <p class="cap" id="rideCap">Rendered from the app's code with sample data.</p>
       </div>
@@ -1555,7 +1516,7 @@ details.under summary:hover{color:#8fdcde}
   hud(4000);
 
   // One ride: the chapter in view drives the phone.
-  var caps = ['Rendered from the app’s code with sample data.', 'Captured on the phone: the HUD over Google Maps, on a demo ride.', 'A moment’s share overlay: this one is a deep lean at 72 km/h.', 'A moment, with what you said written out.', 'The approved directions prototype.', 'Drawn from the shipped design.', 'Drawn from the shipped design.', 'Captured on the phone, on a demo ride.', 'Captured on the phone: the 3D replay of a demo ride.', 'Your Reels, redesigned.', 'Rendered from the app’s code.'];
+  var caps = ['Home, before a ride.', 'The floating HUD, riding and filming.', 'A moment, with what you said written out.', 'Placeholder: fuel notice.', 'Ride saved: the summary and the route.', 'Captured on the phone: the 3D replay of a demo ride.', 'Your Reels, redesigned.', 'Crash alert counting down.'];
   var chs = document.querySelectorAll('.ch'), layers = document.querySelectorAll('#ridePhone .layer'), cur = -1;
   function setCh(i) {
     if (i === cur) return; cur = i;
