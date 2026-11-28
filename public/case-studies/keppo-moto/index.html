@@ -93,7 +93,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* idea */
 .idea{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ideaCard{background:var(--surface);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.ideaCard{background:var(--surface);border-radius:22px;padding:22px 22px 0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+/* each crew job shows the screen that does it, peeking up from the card's bottom edge */
+.peek{margin-top:auto;padding-top:14px;height:clamp(200px,22vw,270px);display:flex;justify-content:center;overflow:hidden}
+.peek .scr{width:min(240px,72%);flex:none;align-self:flex-start;aspect-ratio:390/844;border:6px solid #1a1a1d;border-bottom:0;border-radius:28px 28px 0 0;overflow:hidden;background:#000;box-shadow:0 -10px 40px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.peek .scr img,.peek .scr video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+/* Studio's videos are 9:16, so their frame takes that shape: nothing cropped at the sides */
+.peek .scr.vid{aspect-ratio:478/850}
+.peek .scr video{object-fit:contain;object-position:top}
+.ideaCard:hover .peek .scr{transform:translateY(-10px)}
+@media (prefers-reduced-motion:reduce){.ideaCard:hover .peek .scr{transform:none}}
 .ideaCard .pb{color:#a1a1aa;font-size:16px}
 .ideaCard .ans{font-size:18px;line-height:1.4}
 @media (max-width:760px){.idea{grid-template-columns:1fr}}
@@ -446,10 +455,10 @@ html[data-embedded] #tldr .wrap{padding-top:84px}
     <h2 id="idea-h">The phone is already on the bike. It should do more than show a map.</h2>
     <p class="lede">It has GPS, a gyroscope, cameras, mics and a radio. A rider shouldn't have to touch it at 60 km/h, and shouldn't spend the evening editing footage. So each job a riding crew would do became a part of the app.</p>
     <div class="idea">
-      <div class="ideaCard rise"><span class="label">The friend who keeps count</span><p class="pb">Speed, lean, distance, braking, stops.</p><p class="ans">Rides recorded from the phone's own sensors, with a lean angle you can trust.</p></div>
-      <div class="ideaCard rise"><span class="label">The camera operator</span><p class="pb">The best moments happen when your hands are busy.</p><p class="ans">Moments films itself on hard braking, deep lean, or when you speak.</p></div>
-      <div class="ideaCard rise"><span class="label">The one watching your back</span><p class="pb">Riding alone, nobody knows if you go down.</p><p class="ans">Crash detection, on by default, texts your people where you are.</p></div>
-      <div class="ideaCard rise"><span class="label">The editor</span><p class="pb">Hours of footage nobody cuts.</p><p class="ans">Studio turns your clips and your own words into Reels, waiting when you get home.</p></div>
+      <div class="ideaCard rise"><span class="label">The friend who keeps count</span><p class="pb">Speed, lean, distance, braking, stops.</p><p class="ans">Rides recorded from the phone's own sensors, with a lean angle you can trust.</p><div class="peek"><div class="scr"><img src="media/screens/ride-detail.webp" alt="A ride: the route on a map, speed, lean and G at every point, and max lean, braking and top speed" loading="lazy"></div></div></div>
+      <div class="ideaCard rise"><span class="label">The camera operator</span><p class="pb">The best moments happen when your hands are busy.</p><p class="ans">Moments films itself on hard braking, deep lean, or when you speak.</p><div class="peek"><div class="scr"><img src="media/screens/moment.webp" alt="A moment the app filmed by itself while I was talking, with speed, lean and G from that second" loading="lazy"></div></div></div>
+      <div class="ideaCard rise"><span class="label">The one watching your back</span><p class="pb">Riding alone, nobody knows if you go down.</p><p class="ans">Crash detection, on by default, texts your people where you are.</p><div class="peek"><div class="scr"><img src="img/crash-countdown.webp" alt="Possible crash: Are you OK? A 21-second countdown before the location goes out by SMS, with I'm OK · Cancel" loading="lazy"></div></div></div>
+      <div class="ideaCard rise"><span class="label">The editor</span><p class="pb">Hours of footage nobody cuts.</p><p class="ans">Studio turns your clips and your own words into Reels, waiting when you get home.</p><div class="peek"><div class="scr vid"><video class="peekVid" src="media/S1-studio-reel.mp4#t=18" poster="media/S1-studio-reel-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="A few seconds of a Reel Studio made by itself from a night ride"></video></div></div></div>
     </div>
 
     <span class="label" style="margin-top:28px">Why I built it</span>
@@ -1209,6 +1218,7 @@ html[data-embedded] #tldr .wrap{padding-top:84px}
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.peekVid').forEach(function (v) { if (reduce) { v.removeAttribute('autoplay'); v.pause(); } });
   var heroVid = document.getElementById('heroVid');
   if (heroVid && reduce) { heroVid.removeAttribute('autoplay'); heroVid.pause(); }
   var hasIO = 'IntersectionObserver' in window;
