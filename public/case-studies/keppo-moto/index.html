@@ -92,11 +92,38 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:900px){.hud{margin-left:0}}
 
 /* idea */
-.idea{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ideaCard{background:var(--surface);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.ideaCard .pb{color:#a1a1aa;font-size:16px}
-.ideaCard .ans{font-size:18px;line-height:1.4}
-@media (max-width:760px){.idea{grid-template-columns:1fr}}
+.idea{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ideaCard{background:var(--surface);border-radius:20px;padding:14px 14px 18px;display:flex;flex-direction:column;gap:8px}
+.ideaCard .pb{color:#a1a1aa;font-size:14px;line-height:1.45}
+.ideaCard .ans{font-size:15.5px;line-height:1.45}
+@media (max-width:1000px){.idea{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.idea{grid-template-columns:1fr}.ideaCard{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;row-gap:6px;align-items:start}.ideaCard .mi{grid-row:span 3;height:104px;margin:0}}
+/* motion illustrations: one small loop per crew job, drawn in the app's own colours */
+.mi{display:block;width:100%;height:auto;aspect-ratio:160/100;background:#0E0E10;border-radius:14px;margin-bottom:6px}
+.mi *{transform-box:fill-box}
+.mi .needle{transform-box:view-box;transform-origin:80px 74px;animation:miLean 3.6s ease-in-out infinite}
+.mi .leanArc{stroke-dasharray:157;stroke-dashoffset:110;transform-box:view-box;transform-origin:80px 74px;animation:miArc 3.6s ease-in-out infinite}
+@keyframes miLean{0%,100%{transform:rotate(-32deg)}50%{transform:rotate(30deg)}}
+@keyframes miArc{0%,100%{transform:rotate(-32deg)}50%{transform:rotate(30deg)}}
+.mi .road{stroke-dasharray:6 8;animation:miRoad .8s linear infinite}
+@keyframes miRoad{to{stroke-dashoffset:-14}}
+.mi .bar{transform-origin:50% 100%;animation:miVoice 1.1s ease-in-out infinite}
+@keyframes miVoice{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.mi .rec{animation:miRec 2.2s steps(1) infinite}
+@keyframes miRec{0%,45%{opacity:.15}50%,100%{opacity:1}}
+.mi .frame{transform-origin:50% 50%;animation:miSnap 2.2s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes miSnap{0%,45%{transform:scale(1.08);opacity:.35}55%,100%{transform:scale(1);opacity:1}}
+.mi .ring{transform-origin:50% 50%;animation:miRing 2.7s ease-out infinite;opacity:0}
+.mi .ring.r2{animation-delay:.9s}.mi .ring.r3{animation-delay:1.8s}
+@keyframes miRing{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1);opacity:0}}
+.mi .tick{stroke-dasharray:63;animation:miCount 2.7s linear infinite}
+@keyframes miCount{from{stroke-dashoffset:0}to{stroke-dashoffset:63}}
+.mi .clip{animation:miClip 4.2s cubic-bezier(.2,.8,.2,1) infinite;opacity:0}
+.mi .clip.c2{animation-delay:.35s}.mi .clip.c3{animation-delay:.7s}
+@keyframes miClip{0%{transform:translate(34px,-26px);opacity:0}18%,82%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+.mi .head{animation:miHead 4.2s linear infinite}
+@keyframes miHead{0%,30%{transform:translateX(0);opacity:0}34%{opacity:1}78%{transform:translateX(106px);opacity:1}82%,100%{transform:translateX(106px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mi *{animation:none!important;opacity:1!important}}
 
 /* one ride: chapters + sticky phone */
 .ride{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:56px;align-items:start;margin-top:40px}
@@ -385,14 +412,6 @@ html[data-embedded] #tldr .wrap{padding-top:84px}
 .hl.on{background-size:100% 100%;color:#fff}
 @media (prefers-reduced-motion:reduce){.hl{background-size:100% 100%;transition:none}}
 /* idea illustration */
-.ideaViz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center;margin-top:8px}
-.ideaViz .col{display:flex;flex-direction:column;gap:14px}
-.callout{background:var(--surface);border-radius:20px;padding:18px 20px}
-.callout b{display:block;font:600 17px/1.3 var(--sans);margin-top:6px}
-.callout span{display:block;color:var(--body);font-size:15px;margin-top:4px}
-.ideaViz svg{width:100%;height:auto;display:block}
-@media (max-width:900px){.ideaViz{grid-template-columns:1fr 1fr}.ideaViz .art{grid-column:1/-1;order:-1;max-width:300px;margin:0 auto}}
-@media (max-width:520px){.ideaViz{grid-template-columns:1fr}}
 .subH{font:700 clamp(26px,3.2vw,36px)/1.1 var(--display);letter-spacing:-.02em;margin:56px 0 24px}
 .mapOnly{position:absolute;inset:0;display:flex;align-items:center;background:#0A0A0B}
 .mapOnly video{width:100%;height:auto;display:block}
@@ -519,32 +538,11 @@ details.under summary:hover{color:#8fdcde}
     <span class="label">The idea</span>
     <h2 id="idea-h">The phone is already on the bike. It should do more than show a map.</h2>
     <p class="lede">It has GPS, a gyroscope, cameras and mics. So it can do the jobs of a riding crew.</p>
-    <div class="ideaViz">
-      <div class="col">
-        <div class="callout rise"><span class="label">Keeps count</span><b>Speed, lean, braking</b><span>From the phone's own sensors.</span></div>
-        <div class="callout rise"><span class="label">Films</span><b>The good bits, by itself</b><span>Hard braking, deep lean, your voice.</span></div>
-      </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 300 330">
-          <path d="M14 262 Q150 214 286 262" fill="none" stroke="#3F3F46" stroke-width="16" stroke-linecap="round"/>
-          <rect x="4" y="250" width="40" height="22" rx="11" fill="#26262a" transform="rotate(18 24 261)"/>
-          <rect x="256" y="250" width="40" height="22" rx="11" fill="#26262a" transform="rotate(-18 276 261)"/>
-          <rect x="138" y="208" width="24" height="44" rx="6" fill="#2A2A2E"/>
-          <path d="M98 200 L138 220 M202 200 L162 220" stroke="#2A2A2E" stroke-width="8" stroke-linecap="round"/>
-          <rect x="88" y="20" width="124" height="196" rx="22" fill="#0A0A0B" stroke="#3a3a40" stroke-width="5"/>
-          <circle cx="112" cy="48" r="4" fill="#FF5A5A"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
-          <text x="121" y="52" fill="#8B8B93" font-family="Geist Mono, monospace" font-size="10">REC</text>
-          <text x="150" y="118" text-anchor="middle" fill="#F4F4F5" font-family="Geist, sans-serif" font-weight="300" font-size="52">59</text>
-          <text x="150" y="136" text-anchor="middle" fill="#8B8B93" font-family="Geist Mono, monospace" font-size="10">km/h</text>
-          <rect x="104" y="152" width="92" height="5" rx="2.5" fill="#26262a"/><rect x="150" y="152" width="26" height="5" rx="2.5" fill="#69C8CB"/>
-          <text x="104" y="174" fill="#8B8B93" font-family="Geist Mono, monospace" font-size="9">LEAN 15° R</text>
-          <rect x="104" y="186" width="28" height="4" rx="2" fill="#F4F4F5"/><rect x="136" y="186" width="28" height="4" rx="2" fill="#69C8CB"/><rect x="168" y="186" width="28" height="4" rx="2" fill="#F97316"/>
-        </svg>
-      </div>
-      <div class="col">
-        <div class="callout rise"><span class="label">Watches your back</span><b>A crash, and a text</b><span>Your people get an SMS with where you are.</span></div>
-        <div class="callout rise"><span class="label">Edits</span><b>Reels from your own words</b><span>Waiting when you get home.</span></div>
-      </div>
+    <div class="idea">
+      <div class="ideaCard rise"><svg class="mi" viewBox="0 0 160 100" role="img" aria-label="A lean gauge swinging left and right as the road moves past"><path d="M34 74a46 46 0 0 1 92 0" fill="none" stroke="#2A2A2E" stroke-width="7" stroke-linecap="round"/><path class="leanArc" d="M34 74a46 46 0 0 1 92 0" fill="none" stroke="#69C8CB" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><g stroke="#3A3A40" stroke-width="2" stroke-linecap="round"><path d="M80 22v6M47 36l4 4M113 36l-4 4"/></g><g class="needle"><path d="M80 74V34" stroke="#69C8CB" stroke-width="3" stroke-linecap="round"/></g><circle cx="80" cy="74" r="5" fill="#F4F4F5"/><path class="road" d="M18 90h124" stroke="#3A3A40" stroke-width="2" stroke-linecap="round"/></svg><span class="label">The friend who keeps count</span><p class="pb">Speed, lean, distance, braking, stops.</p><p class="ans">Rides recorded from the phone's own sensors, with a lean angle you can trust.</p></div>
+      <div class="ideaCard rise"><svg class="mi" viewBox="0 0 160 100" role="img" aria-label="Voice bars rise, the frame snaps into place and recording starts"><g class="frame" fill="none" stroke="#F4F4F5" stroke-width="2.5" stroke-linecap="round"><path d="M38 28v-8h12M122 28v-8h-12M38 72v8h12M122 72v8h-12"/></g><circle class="rec" cx="50" cy="34" r="4" fill="#FB7185"/><text class="rec" x="58" y="37.5" font-family="Geist Mono, monospace" font-size="9" fill="#FB7185">REC</text><g fill="#69C8CB"><rect class="bar" x="62" y="46" width="4" height="22" rx="2" style="animation-delay:-.1s"/><rect class="bar" x="69" y="46" width="4" height="22" rx="2" style="animation-delay:-.5s"/><rect class="bar" x="76" y="46" width="4" height="22" rx="2" style="animation-delay:-.25s"/><rect class="bar" x="83" y="46" width="4" height="22" rx="2" style="animation-delay:-.7s"/><rect class="bar" x="90" y="46" width="4" height="22" rx="2" style="animation-delay:-.4s"/></g></svg><span class="label">The camera operator</span><p class="pb">The best moments happen when your hands are busy.</p><p class="ans">Moments films itself on hard braking, deep lean, or when you speak.</p></div>
+      <div class="ideaCard rise"><svg class="mi" viewBox="0 0 160 100" role="img" aria-label="A location pulse goes out from the rider while a countdown runs"><circle class="ring" cx="80" cy="50" r="40" fill="none" stroke="#FB7185" stroke-width="2"/><circle class="ring r2" cx="80" cy="50" r="40" fill="none" stroke="#FB7185" stroke-width="2"/><circle class="ring r3" cx="80" cy="50" r="40" fill="none" stroke="#FB7185" stroke-width="2"/><circle cx="80" cy="50" r="10" fill="none" stroke="#2A2A2E" stroke-width="3"/><circle class="tick" cx="80" cy="50" r="10" fill="none" stroke="#FB7185" stroke-width="3" stroke-linecap="round" transform="rotate(-90 80 50)"/><circle cx="80" cy="50" r="4" fill="#F4F4F5"/></svg><span class="label">The one watching your back</span><p class="pb">Riding alone, nobody knows if you go down.</p><p class="ans">Crash detection, on by default, texts your people where you are.</p></div>
+      <div class="ideaCard rise"><svg class="mi" viewBox="0 0 160 100" role="img" aria-label="Clips drop into a timeline and a playhead runs across the finished Reel"><rect x="22" y="56" width="116" height="20" rx="6" fill="#1C1C1F"/><rect class="clip" x="26" y="60" width="34" height="12" rx="3" fill="#69C8CB"/><rect class="clip c2" x="63" y="60" width="30" height="12" rx="3" fill="#FBBF24" fill-opacity=".85"/><rect class="clip c3" x="96" y="60" width="38" height="12" rx="3" fill="#FB7185" fill-opacity=".85"/><g class="head"><path d="M27 48v34" stroke="#F4F4F5" stroke-width="2" stroke-linecap="round"/><path d="M23 46h8l-4 5z" fill="#F4F4F5"/></g><g fill="#3A3A40"><rect x="40" y="26" width="26" height="4" rx="2"/><rect x="70" y="26" width="50" height="4" rx="2"/></g></svg><span class="label">The editor</span><p class="pb">Hours of footage nobody cuts.</p><p class="ans">Studio turns your clips and your own words into Reels, waiting when you get home.</p></div>
     </div>
 
     <span class="label" style="margin-top:28px">Why I built it</span>
