@@ -606,6 +606,22 @@ details.under summary:hover{color:#8fdcde}
 .heroVid{opacity:.62}
 .heroMedia::after{background:linear-gradient(90deg,rgba(10,10,11,.82) 0%,rgba(10,10,11,.4) 58%,rgba(10,10,11,.1) 100%)}
 @media (max-width:900px){.heroMedia::after{background:linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,.5) 40%,rgba(10,10,11,.88) 100%)}}
+/* what I learned */
+.lrnFeat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
+.lrnCard{background:var(--surface);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.lrnCard .no{font:600 13px/1 var(--mono);color:var(--teal)}
+.lrnCard h3{font:700 26px/1.1 var(--display);letter-spacing:-.02em}
+.lrnCard p{color:var(--body);font-size:15.5px}
+.lrnViz{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:8px}
+.lrnViz span{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--raised);border:1px solid var(--line);color:var(--body);font:500 13px/1 var(--sans)}
+.lrnViz span.big{height:auto;padding:0;background:none;border:0;color:var(--teal);font:300 44px/1 var(--sans);letter-spacing:-.04em}
+.lrnViz code{font:500 13px/1.3 var(--mono);background:#0d0d0f;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:#fca5a5}
+.lrnSmall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.lrnSmall div{background:var(--surface);border-radius:18px;padding:16px}
+.lrnSmall b{display:block;font:600 15px/1.3 var(--sans);margin-bottom:6px}
+.lrnSmall span{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}
+@media (max-width:1000px){.lrnSmall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.lrnFeat{grid-template-columns:1fr}.lrnSmall{grid-template-columns:1fr}}
 /* in testing */
 .testing{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;background:#1B1740;color:#A5A1FF;font:600 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
 .testing::before{content:"";width:6px;height:6px;border-radius:50%;background:#A5A1FF}
@@ -646,7 +662,7 @@ details.under summary:hover{color:#8fdcde}
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <nav class="secnav" id="secnav" aria-label="Jump to a section">
-  <a href="#ride">One ride</a><a href="#studio">Studio</a><a href="#problems">Hard problems</a><a href="#keep-moving">No foot down</a><a href="#testing">In testing</a><a href="#riders">Riders</a><a href="#economics">Business</a><a href="#built">How it got built</a>
+  <a href="#ride">One ride</a><a href="#studio">Studio</a><a href="#problems">Hard problems</a><a href="#keep-moving">No foot down</a><a href="#testing">In testing</a><a href="#riders">Riders</a><a href="#economics">Business</a><a href="#built">How it got built</a><a href="#learned">What I learned</a>
 </nav>
 
 <!-- HERO -->
@@ -1417,13 +1433,55 @@ details.under summary:hover{color:#8fdcde}
         -->
       </div>
     </div>
-    <div class="learn">
-      <div><h3>Write rules, not tickets</h3><p>"Nothing behind a tap" fixed a whole class of screens at once. One clear principle travelled further than a list of fixes.</p></div>
-      <div><h3>Log the evidence, then decide</h3><p>"243 false starts" was a number I could act on; "it films too much" wasn't. Test builds record what a rider can't describe.</p></div>
-      <div><h3>The road is the design tool</h3><p>The crash, the wrong destination and the wind problem only showed up while riding. No prototype would have found them.</p></div>
-      <div><h3>AI moves the bottleneck to judgement</h3><p>When building takes hours instead of weeks, the scarce thing is knowing what's worth building, and what to say no to.</p></div>
-    </div>
     <p class="small" style="margin-top:40px;max-width:80ch">Screens marked redesigned are rebuilt from a screen recording of the app, with my own rides and clips; contacts' phone numbers are made up. Other screens are rendered from the app's code with sample data, or captured on a demo ride, which runs on a simulated route. Cards marked In testing or Building now are not shipped yet; their mock-ups are drawn in the app's design system. Ride numbers are from my own bike.</p>
+  </div>
+</section>
+
+<!-- WHAT I LEARNED -->
+<section id="learned" aria-labelledby="learned-h">
+  <div class="wrap">
+    <span class="label">What I learned</span>
+    <h2 id="learned-h" style="margin-top:14px;max-width:22ch">What a designer learns by shipping an app.</h2>
+    <p class="lede" style="margin-top:20px">I'm a designer, and I built a real app. These are the things I had to learn along the way, and what each one changed.</p>
+
+    <div class="lrnFeat">
+      <article class="lrnCard rise">
+        <span class="no">01</span>
+        <h3>The happy path is a small part of the design.</h3>
+        <p>Android can kill the app, GPS can drop, a call can land mid-ride, a permission can be revoked. Each one needed a fallback, because the rider can't touch the phone.</p>
+        <div class="lrnViz" aria-hidden="true"><span>Low battery</span><span>Call mid-ride</span><span>GPS lost</span><span>App killed</span><span>Permission revoked</span></div>
+      </article>
+      <article class="lrnCard rise">
+        <span class="no">02</span>
+        <h3>Platform rules are design inputs.</h3>
+        <p>Google Play allows the crash-alert SMS only under a safety exception, with a declaration form and a video. Google Maps' terms put Keep moving on a map screen of its own.</p>
+        <div class="lrnViz" aria-hidden="true"><span>Play · safety exception</span><span>Maps · own map screen</span></div>
+      </article>
+      <article class="lrnCard rise">
+        <span class="no">03</span>
+        <h3>Quotas and prices are a material, like layout.</h3>
+        <p>Gemini's free tier counts requests, not minutes, so up to 8 clips go in one request. Once, the prepaid credits ran out and every model stopped answering until I topped up.</p>
+        <div class="lrnViz" aria-hidden="true"><span class="big tnum">8</span><span>clips per request</span></div>
+      </article>
+      <article class="lrnCard rise">
+        <span class="no">04</span>
+        <h3>The real road finds what a prototype can't.</h3>
+        <p>A crash sent from the roadside, a shout lost in the wind above 65 km/h, and a first real ride where the plan saw 0 signals and the road had 2.</p>
+        <div class="lrnViz" aria-hidden="true"><code>Unsupported travel mode: 3</code></div>
+      </article>
+    </div>
+
+    <span class="label" style="display:block;margin-top:40px">And eight smaller ones</span>
+    <div class="lrnSmall">
+      <div class="rise"><b>Don't let the app guess.</b><span>The HUD said "1 MIC" on a guess. Now the rider sets it once and the app only warns.</span></div>
+      <div class="rise"><b>One signal is never enough.</b><span>A real fuel stop was missed three ways, so detection became layers.</span></div>
+      <div class="rise"><b>A design limit isn't a bug.</b><span>The editor preview threw on the first edit: a limit of the player library. I chose between options and their trade-offs.</span></div>
+      <div class="rise"><b>Log failures, not people.</b><span>Failures are recorded as the shape of a message, never its words.</span></div>
+      <div class="rise"><b>Talking isn't building.</b><span>"Plan only" means nothing gets built. Everything waits in a log until I say go.</span></div>
+      <div class="rise"><b>Write rules, not tickets.</b><span>One clear principle travelled further than a list of fixes.</span></div>
+      <div class="rise"><b>Log the evidence, then decide.</b><span>"243 false starts" was a number I could act on; "it films too much" wasn't.</span></div>
+      <div class="rise"><b>AI moves the bottleneck to judgement.</b><span>When building takes hours, the scarce thing is knowing what's worth building, and what to say no to.</span></div>
+    </div>
   </div>
 </section>
 
@@ -1541,12 +1599,14 @@ details.under summary:hover{color:#8fdcde}
       <div class="panel"><span class="label">I did</span><p>The idea, every flow and screen, the design system, what to build and in what order, every trade-off on cost, privacy and safety, and testing every build on my own bike.</p></div>
       <div class="panel"><span class="label">The AI did</span><p>Kotlin and Compose, research into Google's terms and pricing, the tests, signed builds, and a numbered log so any session could pick up where the last stopped.</p></div>
     </div>
+    <span class="label" style="display:block;margin-top:32px">What a designer learns by shipping an app</span>
     <ul class="tlLearn" aria-label="What I learned">
-      <li>Write rules, not tickets.</li>
-      <li>Log the evidence, then decide.</li>
-      <li>The road is the design tool.</li>
-      <li>AI moves the bottleneck to judgement.</li>
+      <li>The happy path is a small part of the design.</li>
+      <li>Platform rules are design inputs.</li>
+      <li>Quotas and prices are a material, like layout.</li>
+      <li>The real road finds what a prototype can't.</li>
     </ul>
+    <a class="tlJump" href="#learned" data-go="learned">All twelve lessons →</a>
   </section>
 
   <section>
