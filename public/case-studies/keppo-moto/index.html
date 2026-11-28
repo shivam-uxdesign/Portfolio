@@ -378,16 +378,13 @@ footer h2{font-size:clamp(40px,7vw,84px)}
 /* TL;DR view: the same document, shown instead of the full story (data-mode="tldr"). Scoped so it cannot touch the full page. */
 html[data-mode="tldr"] #top{display:none}
 #tldr[hidden]{display:none}
-#tldr .wrap{max-width:1120px;margin:0 auto;padding-top:56px;padding-bottom:72px}
+#tldr .wrap{max-width:1120px;margin:0 auto;padding-top:0;padding-bottom:72px}
+#tldr .tlTag{display:block;padding:36px 0 0}
+#tldr section:first-of-type{border-top:0;padding-top:20px}
+html[data-mode="tldr"] .secnav{display:none}
 #tldr section{padding-block:48px;border-top:1px solid var(--hair)}
-#tldr h1{font:700 clamp(40px,6vw,76px)/.96 var(--display);letter-spacing:-.04em;margin:14px 0 18px;text-wrap:balance}
-#tldr h1 em{font-style:normal;color:var(--teal)}
 #tldr h2{font:700 clamp(28px,3.6vw,44px)/1.05 var(--display);letter-spacing:-.03em;margin:12px 0 0;max-width:22ch}
 #tldr .lede{font-size:18px;color:#d4d4d8;max-width:58ch;margin:0}
-#tldr .hl{background-size:100% 100%;color:#fff}
-#tldr .tlTop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
-#tldr .tlTop .phone{max-width:min(250px,calc(var(--fitH) * 478 / 850));margin-inline:auto}
-#tldr .scale{margin-top:24px}
 #tldr .idea{margin-top:26px}
 #tldr .tlJump{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--teal);font:500 14px/1.2 var(--sans);text-decoration:none;min-height:44px}
 #tldr .tlJump:hover{color:#8fdcde}
@@ -430,7 +427,7 @@ html[data-mode="tldr"] #top{display:none}
 #tldr .tlChips a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--body);text-decoration:none;font:500 14px/1 var(--sans)}
 #tldr .tlChips a:hover{border-color:var(--teal);color:var(--text)}
 @media (max-width:900px){#tldr .tlProbs{grid-template-columns:1fr}#tldr .tlNfd{grid-template-columns:1fr}#tldr .nums{grid-template-columns:repeat(2,minmax(0,1fr))}#tldr .tlLearn{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:820px){#tldr .tlTop,#tldr .tlSplit,#tldr .tlSplit.rev{grid-template-columns:1fr;gap:28px}#tldr .tlWho{grid-template-columns:1fr}#tldr section{padding-block:36px}#tldr .tlTop .phone{max-width:170px}#tldr .tlSplit .phone{max-width:190px}#tldr .btn{height:auto;min-height:52px;padding:12px 22px;white-space:normal;text-align:center}#tldr .tlViz{height:112px}}
+@media (max-width:820px){#tldr .tlSplit,#tldr .tlSplit.rev{grid-template-columns:1fr;gap:28px}#tldr .tlWho{grid-template-columns:1fr}#tldr section{padding-block:36px}#tldr .tlSplit .phone{max-width:190px}#tldr .btn{height:auto;min-height:52px;padding:12px 22px;white-space:normal;text-align:center}#tldr .tlViz{height:112px}}
 @media (max-width:520px){#tldr .tlRiders .riderNums{grid-template-columns:1fr}}
 
 /* Embedded in the portfolio: its bar replaces this header, and Full / TL;DR is driven from there. */
@@ -439,7 +436,7 @@ html[data-embedded] footer a[href^="https://www.shivamdesign.in"],html[data-embe
 html[data-embedded] .progress{display:none}
 html[data-embedded] .rideSticky,html[data-embedded] .sticky{top:68px}
 html[data-embedded] .hud{margin-top:76px}
-html[data-embedded] #tldr .wrap{padding-top:84px}
+html[data-embedded] #tldr .wrap{padding-top:0}
 @media (max-width:900px){html[data-embedded] .sticky{position:static}}
 /* hero highlights */
 .hl{color:var(--text);background:linear-gradient(transparent 60%,rgba(105,200,203,.32) 60%) no-repeat;background-size:0% 100%;transition:background-size .8s cubic-bezier(.2,.7,.2,1),color .4s}
@@ -648,8 +645,6 @@ details.under summary:hover{color:#8fdcde}
 </header>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
-<main id="top">
-
 <nav class="secnav" id="secnav" aria-label="Jump to a section">
   <a href="#ride">One ride</a><a href="#studio">Studio</a><a href="#problems">Hard problems</a><a href="#keep-moving">No foot down</a><a href="#testing">In testing</a><a href="#riders">Riders</a><a href="#economics">Business</a><a href="#built">How it got built</a>
 </nav>
@@ -687,6 +682,8 @@ details.under summary:hover{color:#8fdcde}
     </div>
   </div>
 </section>
+
+<main id="top">
 
 <!-- IDEA -->
 <section id="idea" aria-labelledby="idea-h">
@@ -1440,21 +1437,7 @@ details.under summary:hover{color:#8fdcde}
 <main id="tldr" hidden>
 <div class="wrap">
 
-  <div class="tlTop">
-    <div>
-      <span class="label">TL;DR · about 3 minutes</span>
-      <h1>Every ride, <em>kept.</em></h1>
-      <p class="lede">Keppo Moto turns the phone on a motorcycle's handlebar into a riding crew: it <span class="hl on">keeps the stats</span>, <span class="hl on">films the good bits</span> by itself, <span class="hl on">watches for a crash</span>, <span class="hl on">steers around traffic</span> and <span class="hl on">edits the video</span> afterwards. I designed it end to end and shipped it, with AI as my engineering team.</p>
-      <div class="scale">
-        <span class="pill tnum"><span class="dot"></span>12 systems</span>
-        <span class="pill tnum">30+ screens</span>
-        <span class="pill">Works offline</span>
-        <span class="pill tnum">622 automated tests</span>
-        <span class="pill" style="background:var(--teal-fill);color:var(--teal)"><span class="dot"></span>In beta with 4 riders</span>
-      </div>
-    </div>
-    <div class="phone reelVid"><video class="tlVid" src="media/R5-hud-over-app.mp4" poster="img/hud.webp" muted loop playsinline preload="none" aria-label="The floating HUD over Google Maps during a ride"></video></div>
-  </div>
+  <span class="label tlTag">TL;DR · about 3 minutes</span>
 
   <section aria-labelledby="tl-idea">
     <span class="label">The idea</span>
@@ -1842,13 +1825,10 @@ details.under summary:hover{color:#8fdcde}
     if (t) t.scrollIntoView();
     try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
   });
-  var tv = document.querySelector('#tldr .tlVid');
-  if (tv && 'IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) tv.play().catch(function () {}); else tv.pause(); }); }, { threshold: 0.35 }).observe(tv);
-  }
   function fromHash() { return setMode(location.hash === '#tldr' ? 'tldr' : 'full'); }
   addEventListener('hashchange', function () { if (fromHash()) window.scrollTo(0, 0); });
-  fromHash();
+  // Opened straight at #tldr: the browser would jump to the TL;DR's own top, past the shared hero, so start at the top.
+  if (fromHash()) { var top0 = function () { window.scrollTo(0, 0); }; setTimeout(top0, 0); addEventListener('load', top0, { once: true }); }
 })();
 </script>
 <script>
