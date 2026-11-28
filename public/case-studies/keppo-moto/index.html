@@ -378,26 +378,60 @@ footer h2{font-size:clamp(40px,7vw,84px)}
 /* TL;DR view: the same document, shown instead of the full story (data-mode="tldr"). Scoped so it cannot touch the full page. */
 html[data-mode="tldr"] #top{display:none}
 #tldr[hidden]{display:none}
-#tldr .wrap{max-width:1040px;margin:0 auto;padding-top:56px;padding-bottom:72px}
-#tldr h1{font:700 clamp(34px,5.4vw,60px)/1 var(--display);letter-spacing:-.035em;margin:14px 0 18px;text-wrap:balance}
+#tldr .wrap{max-width:1120px;margin:0 auto;padding-top:56px;padding-bottom:72px}
+#tldr section{padding-block:48px;border-top:1px solid var(--hair)}
+#tldr h1{font:700 clamp(40px,6vw,76px)/.96 var(--display);letter-spacing:-.04em;margin:14px 0 18px;text-wrap:balance}
 #tldr h1 em{font-style:normal;color:var(--teal)}
-#tldr .lede{font-size:18px;color:#d4d4d8;max-width:60ch;margin:0}
-#tldr .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;margin-top:40px;align-items:start}
-#tldr .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#tldr h2{font:700 clamp(28px,3.6vw,44px)/1.05 var(--display);letter-spacing:-.03em;margin:12px 0 0;max-width:22ch}
+#tldr .lede{font-size:18px;color:#d4d4d8;max-width:58ch;margin:0}
+#tldr .hl{background-size:100% 100%;color:#fff}
+#tldr .tlTop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
+#tldr .tlTop .phone{max-width:min(250px,calc(var(--fitH) * 478 / 850));margin-inline:auto}
+#tldr .scale{margin-top:24px}
+#tldr .idea{margin-top:26px}
+#tldr .tlJump{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--teal);font:500 14px/1.2 var(--sans);text-decoration:none;min-height:44px}
+#tldr .tlJump:hover{color:#8fdcde}
+#tldr .tlProbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+#tldr .tlProb{background:var(--surface);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px}
+#tldr .tlProb .pnum{font:600 12px/1 var(--mono);color:var(--teal)}
+#tldr .tlProb h3{font:700 22px/1.12 var(--display);letter-spacing:-.02em}
+#tldr .tlProb p{color:var(--body);font-size:15px}
+#tldr .tlViz{height:128px;border-radius:14px;background:#0d0d0f;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#tldr .tlViz svg{width:100%;height:100%;display:block}
+#tldr .tlViz .big{font:300 56px/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--err);text-align:center}
+#tldr .tlViz .big small{display:block;margin-top:6px;font:400 12px/1.3 var(--sans);letter-spacing:0;color:var(--muted)}
+#tldr .tlSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:44px;align-items:center}
+#tldr .tlSplit.rev{grid-template-columns:minmax(0,280px) minmax(0,1fr)}
+#tldr .tlSplit .phone{max-width:min(260px,calc(var(--fitH) * 390 / 844));margin-inline:auto}
+#tldr .stNums{margin-top:20px}
+#tldr .tlStat{display:flex;flex-direction:column;gap:8px;margin-top:20px;padding:0;list-style:none}
+#tldr .tlStat li{display:flex;align-items:center;gap:10px;color:var(--body);font-size:15px}
+#tldr .tlStat .testing,#tldr .tlStat .nf-status{margin-left:auto}
+#tldr .tlNfd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:24px}
+#tldr .tlNfd .tlRoute{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0b0f16}
+#tldr .tlNfd .tlRoute svg{display:block;width:100%;height:auto}
+#tldr .tlNfd .nf-vs{margin-bottom:14px}
+#tldr .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
 #tldr .num{background:var(--surface);border-radius:20px;padding:18px}
-#tldr .num b{display:block;font:300 40px/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#tldr .num b{display:block;font:300 clamp(32px,4vw,44px)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 #tldr .num span{display:block;margin-top:8px;color:var(--muted);font-size:13px;line-height:1.4}
-#tldr ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:14px}
-#tldr li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
-#tldr li i{font:500 12px/24px var(--mono);color:var(--teal);font-style:normal}
-#tldr li b{font-weight:600}
-#tldr li p{margin:2px 0 0;color:#c9c9cf;font-size:15px}
-#tldr .phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#tldr .phones img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:22px;border:5px solid #1a1a1d;display:block;background:#000}
-#tldr .cta{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-#tldr .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600}
+#tldr .tlWho{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+#tldr .tlWho .panel{background:var(--surface);border-radius:20px;padding:18px;gap:6px}
+#tldr .tlWho .panel p{color:var(--body);font-size:14.5px}
+#tldr .tlLearn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;padding:0;list-style:none}
+#tldr .tlLearn li{background:var(--teal-fill);border-radius:16px;padding:14px 16px;font:600 15px/1.3 var(--sans)}
+#tldr .tlRiders .riderNums{margin-top:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#tldr .tlRiders .rq{grid-template-columns:minmax(0,1fr)}
+#tldr .cta{margin-top:0;display:flex;flex-direction:column;gap:18px;align-items:flex-start;background:linear-gradient(135deg,#11191a,#141416);border:1px solid rgba(105,200,203,.35);border-radius:28px;padding:32px}
+#tldr .cta h2{max-width:none}
+#tldr .btn{display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:999px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600}
 #tldr .btn.ghost{background:var(--raised);color:var(--text)}
-@media (max-width:820px){#tldr .grid{grid-template-columns:1fr}}
+#tldr .tlChips{display:flex;flex-wrap:wrap;gap:8px}
+#tldr .tlChips a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--body);text-decoration:none;font:500 14px/1 var(--sans)}
+#tldr .tlChips a:hover{border-color:var(--teal);color:var(--text)}
+@media (max-width:900px){#tldr .tlProbs{grid-template-columns:1fr}#tldr .tlNfd{grid-template-columns:1fr}#tldr .nums{grid-template-columns:repeat(2,minmax(0,1fr))}#tldr .tlLearn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){#tldr .tlTop,#tldr .tlSplit,#tldr .tlSplit.rev{grid-template-columns:1fr;gap:28px}#tldr .tlWho{grid-template-columns:1fr}#tldr section{padding-block:36px}#tldr .tlTop .phone{max-width:170px}#tldr .tlSplit .phone{max-width:190px}#tldr .btn{height:auto;min-height:52px;padding:12px 22px;white-space:normal;text-align:center}#tldr .tlViz{height:112px}}
+@media (max-width:520px){#tldr .tlRiders .riderNums{grid-template-columns:1fr}}
 
 /* Embedded in the portfolio: its bar replaces this header, and Full / TL;DR is driven from there. */
 html[data-embedded] .top{display:none}
@@ -1405,35 +1439,143 @@ details.under summary:hover{color:#8fdcde}
 
 <main id="tldr" hidden>
 <div class="wrap">
-  <span class="label">TL;DR · one minute</span>
-  <h1>Every ride, <em>kept.</em></h1>
-  <p class="lede">Keppo Moto turns the phone on a motorcycle's handlebar into a riding crew: it records every ride and lean angle, films the good bits by itself, texts your people if you crash, steers around Delhi traffic and turns your clips and your own words into Reels. 12 systems, 30+ screens, works offline, and in beta with 4 riders. I designed it end to end and shipped it in two months, with AI as my engineering team.</p>
 
-  <div class="grid">
+  <div class="tlTop">
     <div>
-      <div class="nums">
-        <div class="num"><b>2 mo</b><span>first commit to a full app, 30 working days</span></div>
-        <div class="num"><b>477</b><span>commits</span></div>
-        <div class="num"><b>622</b><span>automated tests on every commit</span></div>
-        <div class="num"><b>4</b><span>beta riders testing it on real roads</span></div>
+      <span class="label">TL;DR · about 3 minutes</span>
+      <h1>Every ride, <em>kept.</em></h1>
+      <p class="lede">Keppo Moto turns the phone on a motorcycle's handlebar into a riding crew: it <span class="hl on">keeps the stats</span>, <span class="hl on">films the good bits</span> by itself, <span class="hl on">watches for a crash</span>, <span class="hl on">steers around traffic</span> and <span class="hl on">edits the video</span> afterwards. I designed it end to end and shipped it, with AI as my engineering team.</p>
+      <div class="scale">
+        <span class="pill tnum"><span class="dot"></span>12 systems</span>
+        <span class="pill tnum">30+ screens</span>
+        <span class="pill">Works offline</span>
+        <span class="pill tnum">622 automated tests</span>
+        <span class="pill" style="background:var(--teal-fill);color:var(--teal)"><span class="dot"></span>In beta with 4 riders</span>
       </div>
-      <ul>
-        <li><i>01</i><div><b>Lean from a phone.</b><p>In a steady turn the accelerometer says the bike is upright. The gyroscope is corrected with the physics of a turn instead, and the mount is learned while riding.</p></div></li>
-        <li><i>02</i><div><b>A pothole isn't a crash.</b><p>A crash is a sequence: a hard impact or a 60° slide while riding, then the bike stays down. 30 s to say I'm OK, then an SMS that works without internet.</p></div></li>
-        <li><i>03</i><div><b>Evidence before rules.</b><p>243 false starts in one ride made the voice-filming rules stricter. Test builds log every slice of sound so new rules are replayed on real rides first.</p></div></li>
-        <li><i>04</i><div><b>Cost and safety as design inputs.</b><p>Free on-phone work first, a ₹1.3 route request last, no paid server. Nothing behind a tap, no voice, no vibration. Safety is never behind the paywall.</p></div></li>
-      </ul>
     </div>
-    <div class="phones">
-      <img src="img/hud.webp" alt="Ride HUD with speed, lean, gear, revs and three mic bars">
-      <img src="img/crash-countdown.webp" alt="Crash alert counting down before an SMS goes to two contacts">
-    </div>
+    <div class="phone reelVid"><video class="tlVid" src="media/R5-hud-over-app.mp4" poster="img/hud.webp" muted loop playsinline preload="none" aria-label="The floating HUD over Google Maps during a ride"></video></div>
   </div>
 
-  <div class="cta">
-    <a class="btn" href="./" data-tlm="full">Read the full case study · 10 min</a>
-    <span class="label" style="text-transform:none;letter-spacing:0;font-size:14px"><a href="mailto:shivam.uxd@gmail.com">shivam.uxd@gmail.com</a> · <a href="https://www.shivamdesign.in">shivamdesign.in</a></span>
-  </div>
+  <section aria-labelledby="tl-idea">
+    <span class="label">The idea</span>
+    <h2 id="tl-idea">A riding crew, in your pocket.</h2>
+    <div class="idea">
+      <div class="ideaCard"><svg class="mi" viewBox="0 0 160 100" role="img" aria-label="A lean gauge swinging left and right as the road moves past"><path d="M34 74a46 46 0 0 1 92 0" fill="none" stroke="#2A2A2E" stroke-width="7" stroke-linecap="round"/><path class="leanArc" d="M34 74a46 46 0 0 1 92 0" fill="none" stroke="#69C8CB" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><g stroke="#3A3A40" stroke-width="2" stroke-linecap="round"><path d="M80 22v6M47 36l4 4M113 36l-4 4"/></g><g class="needle"><path d="M80 74V34" stroke="#69C8CB" stroke-width="3" stroke-linecap="round"/></g><circle cx="80" cy="74" r="5" fill="#F4F4F5"/><path class="road" d="M18 90h124" stroke="#3A3A40" stroke-width="2" stroke-linecap="round"/></svg><span class="label">The friend who keeps count</span><p class="ans">Speed, lean, distance, braking and stops, from the phone's own sensors.</p></div>
+      <div class="ideaCard"><svg class="mi" viewBox="0 0 160 100" role="img" aria-label="Voice bars rise, the frame snaps into place and recording starts"><g class="frame" fill="none" stroke="#F4F4F5" stroke-width="2.5" stroke-linecap="round"><path d="M38 28v-8h12M122 28v-8h-12M38 72v8h12M122 72v8h-12"/></g><circle class="rec" cx="50" cy="34" r="4" fill="#FB7185"/><text class="rec" x="58" y="37.5" font-family="Geist Mono, monospace" font-size="9" fill="#FB7185">REC</text><g fill="#69C8CB"><rect class="bar" x="62" y="46" width="4" height="22" rx="2" style="animation-delay:-.1s"/><rect class="bar" x="69" y="46" width="4" height="22" rx="2" style="animation-delay:-.5s"/><rect class="bar" x="76" y="46" width="4" height="22" rx="2" style="animation-delay:-.25s"/><rect class="bar" x="83" y="46" width="4" height="22" rx="2" style="animation-delay:-.7s"/><rect class="bar" x="90" y="46" width="4" height="22" rx="2" style="animation-delay:-.4s"/></g></svg><span class="label">The camera operator</span><p class="ans">Films itself on hard braking, deep lean, or when you speak.</p></div>
+      <div class="ideaCard"><svg class="mi" viewBox="0 0 160 100" role="img" aria-label="A location pulse goes out from the rider while a countdown runs"><circle class="ring" cx="80" cy="50" r="40" fill="none" stroke="#FB7185" stroke-width="2"/><circle class="ring r2" cx="80" cy="50" r="40" fill="none" stroke="#FB7185" stroke-width="2"/><circle class="ring r3" cx="80" cy="50" r="40" fill="none" stroke="#FB7185" stroke-width="2"/><circle cx="80" cy="50" r="10" fill="none" stroke="#2A2A2E" stroke-width="3"/><circle class="tick" cx="80" cy="50" r="10" fill="none" stroke="#FB7185" stroke-width="3" stroke-linecap="round" transform="rotate(-90 80 50)"/><circle cx="80" cy="50" r="4" fill="#F4F4F5"/></svg><span class="label">The one watching your back</span><p class="ans">Crash detection, on by default, texts your people where you are.</p></div>
+      <div class="ideaCard"><svg class="mi" viewBox="0 0 160 100" role="img" aria-label="Clips drop into a timeline and a playhead runs across the finished Reel"><rect x="22" y="56" width="116" height="20" rx="6" fill="#1C1C1F"/><rect class="clip" x="26" y="60" width="34" height="12" rx="3" fill="#69C8CB"/><rect class="clip c2" x="63" y="60" width="30" height="12" rx="3" fill="#FBBF24" fill-opacity=".85"/><rect class="clip c3" x="96" y="60" width="38" height="12" rx="3" fill="#FB7185" fill-opacity=".85"/><g class="head"><path d="M27 48v34" stroke="#F4F4F5" stroke-width="2" stroke-linecap="round"/><path d="M23 46h8l-4 5z" fill="#F4F4F5"/></g><g fill="#3A3A40"><rect x="40" y="26" width="26" height="4" rx="2"/><rect x="70" y="26" width="50" height="4" rx="2"/></g></svg><span class="label">The editor</span><p class="ans">Studio turns your clips and your own words into Reels.</p></div>
+    </div>
+    <a class="tlJump" href="#ride" data-go="ride">See one ride, start to finish →</a>
+  </section>
+
+  <section aria-labelledby="tl-prob">
+    <span class="label">Hard problems</span>
+    <h2 id="tl-prob">Where the obvious answer was wrong.</h2>
+    <div class="tlProbs">
+      <article class="tlProb">
+        <span class="pnum">01 · Lean angle</span>
+        <div class="tlViz" aria-hidden="true"><svg viewBox="0 0 220 128"><line x1="12" y1="112" x2="208" y2="112" stroke="#2A2A2E" stroke-width="2"/><line x1="110" y1="112" x2="110" y2="14" stroke="#55555b" stroke-dasharray="4 4"/><text x="116" y="24" fill="#8B8B93" font-family="Geist Mono, monospace" font-size="9">what the accelerometer sees</text><g transform="rotate(23 110 112)"><rect x="104" y="64" width="12" height="48" rx="6" fill="#3F3F46"/><rect x="98" y="42" width="24" height="34" rx="9" fill="#2A2A2E"/><circle cx="110" cy="30" r="12" fill="#69C8CB"/></g><text x="150" y="104" fill="#69C8CB" font-family="Geist Mono, monospace" font-size="11">23°</text></svg></div>
+        <h3>In a turn, the phone thinks the bike is upright.</h3>
+        <p>I correct the gyroscope with the physics of a turn instead, and learn the mount while riding. 23° is my own peak lean on the 27 Nov ride.</p>
+      </article>
+      <article class="tlProb">
+        <span class="pnum">02 · Crash detection</span>
+        <div class="tlViz" aria-hidden="true"><svg viewBox="0 0 220 128"><text x="10" y="16" fill="#8B8B93" font-family="Geist Mono, monospace" font-size="9">POTHOLE</text><text x="120" y="16" fill="#8B8B93" font-family="Geist Mono, monospace" font-size="9">CRASH</text><path d="M10 78 L40 78 L46 30 L52 78 L100 78" fill="none" stroke="#69C8CB" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 112 L100 112" stroke="#8B8B93" stroke-width="1.5"/><path d="M120 78 L146 78 L152 24 L158 78 L170 78" fill="none" stroke="#F43F5E" stroke-width="2.5" stroke-linejoin="round"/><path d="M120 100 L150 100 L162 112 L210 112" stroke="#8B8B93" stroke-width="1.5" fill="none"/><text x="14" y="104" fill="#8B8B93" font-family="Geist Mono, monospace" font-size="8">still moving</text><text x="168" y="98" fill="#F43F5E" font-family="Geist Mono, monospace" font-size="8">stays down</text></svg></div>
+        <h3>A pothole hits harder than some crashes.</h3>
+        <p>A crash is a sequence, not a spike: a hard impact or a 60° slide while riding, then the bike stays down. 30 seconds to say I'm OK, then an SMS. 0 false alarms in 49 rides.</p>
+      </article>
+      <article class="tlProb">
+        <span class="pnum">03 · Voice at speed</span>
+        <div class="tlViz"><div class="big tnum">243<small>clips from one ride where I said nothing</small></div></div>
+        <h3>To a phone, wind sounds like a voice.</h3>
+        <p>On the highway the wind roars at the pitch of a voice. Now two mics have to agree, and the bar rises with the wind.</p>
+      </article>
+    </div>
+    <a class="tlJump" href="#problems" data-go="problems">Try the three demos →</a>
+  </section>
+
+  <section aria-labelledby="tl-studio">
+    <div class="tlSplit">
+      <div>
+        <span class="label">Studio · the editor</span>
+        <h2 id="tl-studio">The ride edits itself, in your own words.</h2>
+        <p class="lede" style="margin-top:16px">Studio reads every clip: what you said, what the camera saw, where you braked. By the time you're home, Reels built on your own lines are waiting. Only the sound of the talking clips goes to Gemini, up to 8 per request, so the AI stays affordable.</p>
+        <div class="stNums">
+          <div><b>735</b><span>moments filmed on my bike</span></div>
+          <div><b>401</b><span>started by my voice</span></div>
+          <div><b>22<span style="display:inline;font-size:.5em;color:var(--muted)"> / 35</span></b><span>clips with my voice, one evening ride</span></div>
+        </div>
+        <ul class="tlStat">
+          <li>Ideas after every ride, a full editor, series and posting<span class="nf-status ship">Shipped</span></li>
+          <li>Ask across all rides<span class="testing">In testing</span></li>
+        </ul>
+        <a class="tlJump" href="#studio" data-go="studio">More on Studio →</a>
+      </div>
+      <div class="phone"><img src="media/screens/studio.webp" alt="Studio: ride tabs led by the route, a Reel idea with Make this Reel, Edit and Next, and the ask box" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tl-nfd">
+    <span class="label">Deep dive · No foot down <span class="testing">In testing</span></span>
+    <h2 id="tl-nfd">A ride where you never put your foot down.</h2>
+    <div class="tlNfd">
+      <div>
+        <div class="nf-vs" aria-label="First real ride: the plan saw 0 signals, the road had 2 red lights">
+          <div><span class="label">Plan saw</span><b class="tnum">0</b><span class="s">signals</span></div>
+          <div class="bad"><span class="label">Road had</span><b class="tnum">2</b><span class="s">red lights</span></div>
+        </div>
+        <p class="lede" style="font-size:16.5px">On a good day I play a game: get there without stopping, using U-turns, service lanes and free lefts. Now it's a route mode. Five ways round a red light, and a count, not a score, so nothing rewards running one.</p>
+        <a class="tlJump" href="#keep-moving" data-go="keep-moving">See the five moves →</a>
+      </div>
+      <div class="tlRoute" aria-hidden="true"><svg viewBox="0 0 640 380"><rect width="640" height="380" fill="#0b0f16"/><g fill="#161b26" stroke="#1e2533" stroke-width="1.5"><rect x="14" y="14" width="96" height="66" rx="5"/><rect x="134" y="14" width="140" height="66" rx="5"/><rect x="366" y="14" width="120" height="66" rx="5"/><rect x="510" y="14" width="116" height="66" rx="5"/><rect x="14" y="104" width="96" height="76" rx="5"/><rect x="134" y="104" width="140" height="76" rx="5"/><rect x="366" y="104" width="120" height="76" rx="5"/><rect x="510" y="104" width="116" height="76" rx="5"/><rect x="14" y="250" width="96" height="116" rx="5"/><rect x="134" y="250" width="140" height="116" rx="5"/><rect x="366" y="250" width="120" height="116" rx="5"/><rect x="510" y="250" width="116" height="116" rx="5"/></g><g fill="#1d2433"><rect x="290" y="0" width="60" height="380"/><rect x="0" y="190" width="640" height="38"/></g><path d="M310 380V236" stroke="#F43F5E" stroke-width="6" stroke-dasharray="12 9" fill="none" stroke-linecap="round"/><circle cx="340" cy="240" r="11" fill="#0b0f16" stroke="#F43F5E" stroke-width="3.5"/><circle cx="340" cy="240" r="4.5" fill="#F43F5E"/><path d="M302 380V236C302 224 296 220 284 220H44C24 220 24 198 44 198H286C300 198 302 192 302 178V12" stroke="#4ADE80" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M292 22l10-13 10 13" stroke="#4ADE80" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </section>
+
+  <section class="tlRiders" aria-labelledby="tl-riders">
+    <span class="label">In beta · four riders</span>
+    <h2 id="tl-riders">Four riders, on their own bikes.</h2>
+    <div class="sampleBar">SAMPLE CONTENT. The numbers and the quote below are placeholders, to be replaced with real data before this goes live.</div>
+    <div class="riderNums">
+      <div><span class="sampleTag">Sample</span><b>212</b><span class="d">rides recorded by the four testers</span></div>
+      <div><span class="sampleTag">Sample</span><b>3,480<span style="font-size:.4em;color:var(--muted)"> km</span></b><span class="d">ridden since the first beta build</span></div>
+      <div><span class="sampleTag">Sample</span><b>0</b><span class="d">crash alerts sent by mistake</span></div>
+    </div>
+    <div class="rq">
+      <article><span class="sampleTag">Sample quote</span><blockquote>“I kept forgetting to start the ride. Now I just say it, or slide once, and it's recording.”</blockquote><cite>Rider A · daily commuter · Pulsar 200</cite><div class="chg"><b>What I changed</b>Start from a widget or "Hey Google", with 3 seconds to cancel.</div></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="tl-built">
+    <span class="label">How it got built</span>
+    <h2 id="tl-built">Two months. One designer, with AI as the engineering team.</h2>
+    <div class="nums">
+      <div class="num"><b>2 mo</b><span>from first commit to a full app, 30 working days</span></div>
+      <div class="num"><b>477</b><span>commits</span></div>
+      <div class="num"><b>622</b><span>automated tests on every commit</span></div>
+      <div class="num"><b>149</b><span>logged questions, bugs, ideas and decisions</span></div>
+    </div>
+    <div class="tlWho">
+      <div class="panel"><span class="label">I did</span><p>The idea, every flow and screen, the design system, what to build and in what order, every trade-off on cost, privacy and safety, and testing every build on my own bike.</p></div>
+      <div class="panel"><span class="label">The AI did</span><p>Kotlin and Compose, research into Google's terms and pricing, the tests, signed builds, and a numbered log so any session could pick up where the last stopped.</p></div>
+    </div>
+    <ul class="tlLearn" aria-label="What I learned">
+      <li>Write rules, not tickets.</li>
+      <li>Log the evidence, then decide.</li>
+      <li>The road is the design tool.</li>
+      <li>AI moves the bottleneck to judgement.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="cta">
+      <h2>That's the short version.</h2>
+      <p class="lede">The full story walks one ride start to finish, with the three demos, the Studio deep dive, and everything that was cut.</p>
+      <a class="btn" href="./" data-tlm="full">Read the full case study · ~15 min</a>
+      <div class="tlChips" aria-label="Jump into the full story"><a href="#ride" data-go="ride">One ride</a><a href="#problems" data-go="problems">Hard problems</a><a href="#studio" data-go="studio">Studio</a><a href="#keep-moving" data-go="keep-moving">No foot down</a></div>
+      <span class="label" style="text-transform:none;letter-spacing:0;font-size:14px"><a href="mailto:shivam.uxd@gmail.com">shivam.uxd@gmail.com</a> · <a href="https://www.shivamdesign.in">shivamdesign.in</a></span>
+    </div>
+  </section>
+
 </div>
 </main>
 
@@ -1691,6 +1833,19 @@ details.under summary:hover{color:#8fdcde}
     if (setMode(m)) window.scrollTo(0, 0);
     try { history.replaceState(null, '', m === 'tldr' ? '#tldr' : location.pathname + location.search); } catch (_) {}
   });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-go]');
+    if (!a) return;
+    e.preventDefault();
+    setMode('full');
+    var t = document.getElementById(a.getAttribute('data-go'));
+    if (t) t.scrollIntoView();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+  });
+  var tv = document.querySelector('#tldr .tlVid');
+  if (tv && 'IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) tv.play().catch(function () {}); else tv.pause(); }); }, { threshold: 0.35 }).observe(tv);
+  }
   function fromHash() { return setMode(location.hash === '#tldr' ? 'tldr' : 'full'); }
   addEventListener('hashchange', function () { if (fromHash()) window.scrollTo(0, 0); });
   fromHash();
