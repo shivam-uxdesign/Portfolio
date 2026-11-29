@@ -19,10 +19,7 @@ export interface PageMeta {
 
 export const PAGES: Record<string, PageMeta> = {
   '/case-study/sales-case-card': { cell: 'work', name: 'Sales Case Card', description: 'A case card that tells a business manager whose move it is. “Where is my case?” tickets fell from 99 to 12 a month.', image: '/share/sales-case-card.jpg', tldr: { kind: 'Case study', embedded: true } },
-  '/case-study/rupyy-design-system': { cell: 'work', name: 'The Rupyy design system', description: 'Six PMs, one designer. Three tools around one released design kit, built with Claude.', image: '/share/design-kit.jpg' },
-  '/case-study/journey-studio': { cell: 'work', name: 'Journey Studio', description: 'Any journey, proven before it’s built. Prototyping a three-team loan journey went from 6 days to 1.5.', image: '/share/journey-studio.jpg', tldr: { kind: 'Case study', embedded: true } },
-  '/case-study/design-kit': { cell: 'work', name: 'Design Kit', description: 'One design system, released like software: 0 raw values across 175 screens.', image: '/share/design-kit.jpg', tldr: { kind: 'Case study', embedded: true } },
-  '/case-study/illustration-studio': { cell: 'work', name: 'Illustration Studio', description: 'State illustrations, self-serve: a day of design work down to 10 minutes, made by the PM who needs it.', image: '/share/illustration-studio.jpg', tldr: { kind: 'Case study', embedded: true } },
+  '/case-study/design-kitchen': { cell: 'work', name: 'The design kitchen', description: 'One designer, six PMs, three tools: a Design Kit, a Journey Studio and an Illustration Studio, built with Claude. A three-team prototype went from 6 days to 1.5.', image: '/share/design-kitchen.jpg', tldr: { kind: 'Case study', embedded: true } },
   '/case-study/keppo-moto': { cell: 'work', name: 'Keppo Moto', description: 'A motorcycle app that keeps every ride, designed end to end and built with AI.', image: '/case-studies/keppo-moto/img/og.jpg', tldr: { kind: 'Case study', embedded: true }, theme: 'dark', progress: '#69C8CB' },
   '/case-study/keppo-journal': { cell: 'work', name: 'Keppo Journal', description: 'A journal that opens on the camera. Catch the moment first, write later. Built with AI.', image: '/case-studies/keppo-journal/media/og.jpg', tldr: { kind: 'Case study', embedded: true } },
   // A short, fun read: no TL;DR switch.

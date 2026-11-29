@@ -12,7 +12,7 @@ import { PROPS, type HatId } from './hats/props';
 // with AI). Phones: two stacks that fly open. md+: two columns, each with a
 // featured project and two smaller ones.
 
-export interface WorkItem { impact?: Impact; title: string; descriptor: string; number: string; bg: string; link: string; external?: boolean; thumbnail: ReactNode; tag?: string; system?: boolean }
+export interface WorkItem { impact?: Impact; title: string; descriptor: string; number: string; bg: string; link: string; external?: boolean; thumbnail: ReactNode; tag?: string }
 export interface PlayItem { title: string; description: string; tag: string; color: string; image: string; link: string; cta?: string }
 
 // The headline: the sticky notes perch on Work, the propeller beanie on Play.
@@ -78,61 +78,50 @@ function EntryLink({ e, className, children }: { e: Entry; className: string; ch
     : <Link to={e.to} className={className} onClick={onClick} draggable={false}>{children}</Link>;
 }
 
-function Column({ id, heading, entries, playful, after }: { id: string; heading: ReactNode; entries: Entry[]; playful?: boolean; after?: ReactNode }) {
+function Feature({ e }: { e: Entry }) {
+  return (
+    <EntryLink e={e} className="wpd-feature">
+      <span className="wpd-thumb">{e.thumb}</span>
+      <span className="wpd-text">
+        <span className="wpd-eyebrow">{e.eyebrow}</span>
+        <span className="wpd-title">{e.title}</span>
+        {e.impact
+          ? <>
+              <span className={`wpd-big${e.impact.big.length > 14 ? ' wpd-big-sm' : ''}`}>{e.impact.big}</span>
+              <span className="wpd-sub">{e.impact.sub}</span>
+              {e.impact.note && <span className="wpd-note">{e.impact.note}</span>}
+            </>
+          : <span className="wpd-desc">{e.desc}</span>}
+        <span className="wpd-cta">{e.cta} <span aria-hidden="true">→</span></span>
+      </span>
+    </EntryLink>
+  );
+}
+
+// One featured project across the column and two smaller ones beneath; a column of two shows both featured.
+function Column({ id, heading, entries, playful }: { id: string; heading: ReactNode; entries: Entry[]; playful?: boolean }) {
   const [main, ...rest] = entries;
   return (
     <section className={`wpd-col${playful ? ' playful' : ''}`} aria-labelledby={id}>
       <h3 id={id} className="wpd-heading">{heading}</h3>
-      <EntryLink e={main} className="wpd-feature">
-        <span className="wpd-thumb">{main.thumb}</span>
-        <span className="wpd-text">
-          <span className="wpd-eyebrow">{main.eyebrow}</span>
-          <span className="wpd-title">{main.title}</span>
-          {main.impact
-            ? <>
-                <span className="wpd-big">{main.impact.big}</span>
-                <span className="wpd-sub">{main.impact.sub}</span>
-                {main.impact.note && <span className="wpd-note">{main.impact.note}</span>}
-              </>
-            : <span className="wpd-desc">{main.desc}</span>}
-          <span className="wpd-cta">{main.cta} <span aria-hidden="true">→</span></span>
-        </span>
-      </EntryLink>
-      {after ?? <div className="wpd-pair">
-        {rest.map(e => (
-          <EntryLink key={e.to} e={e} className="wpd-small">
-            <span className="wpd-thumb">{e.thumb}</span>
-            <span className="wpd-eyebrow">{e.eyebrow}</span>
-            <span className="wpd-title">{e.title}</span>
-          </EntryLink>
-        ))}
-      </div>}
+      <Feature e={main} />
+      {rest.length === 1
+        ? <Feature e={rest[0]} />
+        : <div className="wpd-pair">
+            {rest.map(e => (
+              <EntryLink key={e.to} e={e} className="wpd-small">
+                <span className="wpd-thumb">{e.thumb}</span>
+                <span className="wpd-eyebrow">{e.eyebrow}</span>
+                <span className="wpd-title">{e.title}</span>
+              </EntryLink>
+            ))}
+          </div>}
     </section>
   );
 }
 
-// The design system: one story (opens the overview), three tools (each opens its own case study).
-function SystemCard({ items }: { items: WorkItem[] }) {
-  const track = (to: string) => () => trackEvent('project_open', { side: 'work', link: to });
-  return (
-    <div className="wpd-system">
-      <p className="wpd-eyebrow wpd-sys-label">Rupyy design system · 3 tools</p>
-      <div className="wpd-sys-tools">
-        {items.map(p => (
-          <Link key={p.link} to={p.link} className="wpd-small wpd-sys-tool" onClick={track(p.link)} draggable={false}>
-            <span className="wpd-thumb"><span className="absolute inset-0" style={{ background: p.bg }}>{p.thumbnail}</span></span>
-            <span className="wpd-title">{p.title}</span>
-            {p.impact?.short && <span className="wpd-short">{p.impact.short[0]}<span className="em">{p.impact.short[1]}</span>{p.impact.short[2]}</span>}
-          </Link>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function WorkAndPlay({ work, play }: { work: WorkItem[]; play: PlayItem[] }) {
-  const system = work.filter(p => p.system);
-  const workEntries: Entry[] = work.filter(p => !p.system).map(p => ({
+  const workEntries: Entry[] = work.map(p => ({
     to: p.link, impact: p.impact, external: p.external, side: 'work', eyebrow: p.tag ?? `Case study ${p.number}`, title: p.title, desc: p.descriptor, cta: 'Read case study',
     thumb: <span className="absolute inset-0" style={{ background: p.bg }}><span className="wp-thumb">{p.thumbnail}</span></span>,
   }));
@@ -148,7 +137,7 @@ export function WorkAndPlay({ work, play }: { work: WorkItem[]; play: PlayItem[]
           <HatTitle sub={`${work.length} case studies · ${play.length} apps built with AI`} />
         </header>
         <div className="wpd-cols">
-          <Column id="wp-work" heading="Shipped at work" entries={workEntries} after={system.length ? <SystemCard items={system} /> : undefined} />
+          <Column id="wp-work" heading="Shipped at work" entries={workEntries} />
           <Column id="wp-play" heading="Built for fun, with AI" entries={playEntries} playful />
         </div>
       </div>

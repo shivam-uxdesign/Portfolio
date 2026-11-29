@@ -170,8 +170,7 @@ function MobileAppThumbnail() {
 
 const MotionLink = motion.create(Link);
 
-// Work: the Sales Case Card on its own, then the Rupyy design system as one
-// story told in three case studies (each also opens on its own).
+// Work: two case studies from Rupyy, the Sales Case Card and the design kitchen.
 const thumb = (slug: string) => <ThumbImg src={`/case-studies/thumbs/${slug}.webp`} />;
 export const PROJECTS = [
   {
@@ -182,22 +181,11 @@ export const PROJECTS = [
     impact: { big: '99 → 12', sub: '“where is my case?” tickets a month', note: 'First full month after launch' },
   },
   {
-    title: 'Journey Studio', descriptor: 'Any journey, proven before it’s built.',
-    number: '02', tag: 'Design system · 1 of 3', system: true, bg: '#E3ECFD', link: '/case-study/journey-studio', external: false,
-    thumbnail: thumb('journey-studio'),
-    impact: { big: '6 → 1.5 days', sub: 'to prototype a three-team journey', short: ['Prototyped in ', '1.5 days', ''] },
-  },
-  {
-    title: 'Design Kit', descriptor: 'One design system, released like software.',
-    number: '03', tag: 'Design system · 2 of 3', system: true, bg: '#DFF1E8', link: '/case-study/design-kit', external: false,
-    thumbnail: thumb('design-kit'),
-    impact: { big: '½ day → 20 min', sub: 'to get one change into every studio', short: ['Any change in ', '20 min', ''] },
-  },
-  {
-    title: 'Illustration Studio', descriptor: 'State illustrations, self-serve.',
-    number: '04', tag: 'Design system · 3 of 3', system: true, bg: '#F8E4B2', link: '/case-study/illustration-studio', external: false,
-    thumbnail: thumb('illustration-studio'),
-    impact: { big: '1 day → 10 min', sub: 'for a state graphic, made by the PM', short: ['A graphic in ', '10 min', ''] },
+    title: 'The design kitchen',
+    descriptor: 'One designer, six PMs, three tools: a Design Kit, a Journey Studio and an Illustration Studio, built with Claude.',
+    number: '02', tag: 'Case study · Rupyy', bg: '#FBF3D6', link: '/case-study/design-kitchen', external: false,
+    thumbnail: thumb('design-kitchen'),
+    impact: { big: '175 screens · 112 graphics', sub: 'made from one kit in the first month, 32+ screens by PMs', note: 'Design Kit · Journey Studio · Illustration Studio' },
   },
 ];
 

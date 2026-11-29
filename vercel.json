@@ -1,7 +1,39 @@
 {
+  "redirects": [
+    {
+      "source": "/case-study/rupyy-design-system",
+      "destination": "/case-study/design-kitchen",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/journey-studio",
+      "destination": "/case-study/design-kitchen",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/design-kit",
+      "destination": "/case-study/design-kitchen",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/illustration-studio",
+      "destination": "/case-study/design-kitchen",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/design-system",
+      "destination": "/case-study/design-kitchen",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/mobile-app",
+      "destination": "/case-study/design-kitchen",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/:page(case-study/sales-case-card|case-study/rupyy-design-system|case-study/journey-studio|case-study/design-kit|case-study/illustration-studio|case-study/keppo-moto|case-study/keppo-journal|play/whatiswrongwithin|comics|drawings|music|movies|books|cool-stuff|stack)",
+      "source": "/:page(case-study/sales-case-card|case-study/design-kitchen|case-study/keppo-moto|case-study/keppo-journal|play/whatiswrongwithin|comics|drawings|music|movies|books|cool-stuff|stack)",
       "destination": "/:page/index.html"
     },
     {

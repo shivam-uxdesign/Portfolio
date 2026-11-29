@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router';
+import { createBrowserRouter, Navigate, useLocation } from 'react-router';
 import { RootLayout } from './components/RootLayout';
 import { ErrorPage } from './pages/ErrorPage';
 import { SheetHome as Home } from './pages/SheetHome';
@@ -6,6 +6,12 @@ import { SheetHome as Home } from './pages/SheetHome';
 // Every page but Home loads on demand, so the first visit downloads only what Home needs.
 type Mod = Record<string, React.ComponentType>;
 const page = (load: () => Promise<unknown>, name: string) => async () => ({ Component: ((await load()) as Mod)[name] });
+
+// An old address: go to its new page, keeping ?v=tldr and the like.
+function Moved({ to }: { to: string }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={to + search + hash} replace />;
+}
 
 export const router = createBrowserRouter([
   {
@@ -19,23 +25,25 @@ export const router = createBrowserRouter([
       {
         // Placeholder case study, replaced by the real one.
         path: '/case-study/bm-dashboard',
-        element: <Navigate to="/case-study/sales-case-card" replace />,
+        element: <Moved to="/case-study/sales-case-card" />,
       },
       {
         // Placeholder case study, replaced by the real one.
         path: '/case-study/design-system',
-        element: <Navigate to="/case-study/design-kit" replace />,
+        element: <Moved to="/case-study/design-kitchen" />,
       },
       {
         // Placeholder case study, replaced by the real one.
         path: '/case-study/mobile-app',
-        element: <Navigate to="/case-study/journey-studio" replace />,
+        element: <Moved to="/case-study/design-kitchen" />,
       },
+      // The three tool case studies and their overview became one: the design kitchen.
+      ...['rupyy-design-system', 'journey-studio', 'design-kit', 'illustration-studio'].map(slug => ({
+        path: `/case-study/${slug}`,
+        element: <Moved to="/case-study/design-kitchen" />,
+      })),
       { path: '/case-study/sales-case-card', lazy: page(() => import('./pages/WorkCaseStudies'), 'SalesCaseCardPage') },
-      { path: '/case-study/rupyy-design-system', lazy: page(() => import('./pages/WorkCaseStudies'), 'RupyySystemPage') },
-      { path: '/case-study/journey-studio', lazy: page(() => import('./pages/WorkCaseStudies'), 'JourneyStudioPage') },
-      { path: '/case-study/design-kit', lazy: page(() => import('./pages/WorkCaseStudies'), 'DesignKitPage') },
-      { path: '/case-study/illustration-studio', lazy: page(() => import('./pages/WorkCaseStudies'), 'IllustrationStudioPage') },
+      { path: '/case-study/design-kitchen', lazy: page(() => import('./pages/WorkCaseStudies'), 'DesignKitchenPage') },
       { path: '/case-study/keppo-moto', lazy: page(() => import('./pages/WorkCaseStudies'), 'KeppoMotoPage') },
       { path: '/case-study/keppo-journal', lazy: page(() => import('./pages/WorkCaseStudies'), 'KeppoJournalPage') },
       {
