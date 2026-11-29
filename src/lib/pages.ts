@@ -18,7 +18,7 @@ export interface PageMeta {
 }
 
 export const PAGES: Record<string, PageMeta> = {
-  '/case-study/sales-case-card': { cell: 'work', name: 'Sales Case Card', description: 'A case card that tells a business manager whose move it is. “Where is my case?” tickets fell from 98 to 12 a month.', image: '/share/sales-case-card.jpg', tldr: { kind: 'Case study', embedded: true } },
+  '/case-study/sales-case-card': { cell: 'work', name: 'Sales Case Card', description: 'A case card that tells a business manager whose move it is. “Where is my case?” tickets fell from 99 to 12 a month.', image: '/share/sales-case-card.jpg', tldr: { kind: 'Case study', embedded: true } },
   '/case-study/rupyy-design-system': { cell: 'work', name: 'The Rupyy design system', description: 'Six PMs, one designer. Three tools around one released design kit, built with Claude.', image: '/share/design-kit.jpg' },
   '/case-study/journey-studio': { cell: 'work', name: 'Journey Studio', description: 'Any journey, proven before it’s built. Prototyping a three-team loan journey went from 6 days to 1.5.', image: '/share/journey-studio.jpg', tldr: { kind: 'Case study', embedded: true } },
   '/case-study/design-kit': { cell: 'work', name: 'Design Kit', description: 'One design system, released like software: 0 raw values across 175 screens.', image: '/share/design-kit.jpg', tldr: { kind: 'Case study', embedded: true } },

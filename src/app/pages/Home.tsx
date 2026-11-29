@@ -179,7 +179,7 @@ export const PROJECTS = [
     descriptor: '6 of 6 BMs preferred it: a case card that tells a business manager whose move it is.',
     number: '01', tag: 'Case study · Rupyy', bg: '#EFEBE3', link: '/case-study/sales-case-card', external: false,
     thumbnail: thumb('sales-case-card'),
-    impact: { big: '98 → 12', sub: '“where is my case?” tickets a month', note: 'First full month after launch' },
+    impact: { big: '99 → 12', sub: '“where is my case?” tickets a month', note: 'First full month after launch' },
   },
   {
     title: 'Journey Studio', descriptor: 'Any journey, proven before it’s built.',

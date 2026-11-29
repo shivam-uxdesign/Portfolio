@@ -31,26 +31,24 @@ button { font: inherit; color: inherit }
 .num { font-variant-numeric: tabular-nums }
 
 /* Hero */
-.hero { padding: 60px 0 52px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; border-bottom: 1px solid var(--rule) }
+.hero { padding: 60px 0 52px; display: grid; grid-template-columns: 1.1fr .9fr; grid-template-areas: "a pair" "b pair" "strip strip"; gap: 18px 44px; align-items: center; border-bottom: 1px solid var(--rule) }
 .hero h1 { font-size: clamp(44px, 7vw, 88px); font-weight: 800; line-height: .94; letter-spacing: -.04em }
-.hero h1 .pills { display: inline-flex; gap: .18em; align-items: center; vertical-align: .06em }
-.hero h1 .pl { font: 700 .5em/1 var(--app); letter-spacing: -.01em; color: #fff; background: #3B82F6; border-radius: .32em; padding: .2em .42em .22em }
-.hero h1 .pl.s { background: #EFF6FF; color: #155DFC }
 .hero .kick { font: 700 clamp(21px, 2.4vw, 28px)/1.22 var(--display); letter-spacing: -.015em; margin-top: 20px; max-width: 24ch }
 .hero .dek { margin-top: 14px; font-size: 19px; line-height: 1.5; color: var(--ink2); max-width: 40ch }
-.meta { margin-top: 24px; display: grid; grid-template-columns: repeat(4, auto); gap: 6px 26px; justify-content: start }
+.meta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px 26px }
 .meta div { display: grid; gap: 2px } .meta b { font: 600 15px/1.3 var(--display) }
+.hero-a { grid-area: a; align-self: end } .hero-b { grid-area: b; align-self: start } .hero .pair { grid-area: pair } .hero .strip { grid-area: strip }
 .pair { display: grid; gap: 10px; justify-items: center }
 .pair .tag { font: 500 11.5px/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); justify-self: start; display: flex; gap: 8px; align-items: center }
 .pair .tag i { width: 8px; height: 8px; border-radius: 50% }
 .pair .arrow { font: 600 13px var(--mono); color: var(--muted) }
-.strip { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; grid-column: 1 / -1 }
+.strip { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; grid-column: 1 / -1 }
 .stat { border-top: 3px solid var(--ink); padding-top: 10px; display: grid; gap: 4px; align-content: start }
 .stat b { font: 800 32px/1.05 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums }
 .stat span { font-size: 15px; line-height: 1.4; color: var(--ink2) }
 
 section { padding: 72px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 26px; grid-template-columns: minmax(0, 1fr) }
-section > *, .sub > *, .desk > *, .scrub > *, .tix > *, .sitx > *, .anat > *, .anno > *, .sim > *, .hyp > *, .two > *, .vs > *, .bars > *, .hero > * { min-width: 0 }
+section > *, .sub > *, .desk > *, .scrub > *, .tix > *, .sitx > *, .anat > *, .anno > *, .sim > *, .impact > *, .two > *, .vs > *, .bars > *, .hero > * { min-width: 0 }
 .sub { grid-template-columns: minmax(0, 1fr) }
 .beat { display: flex; gap: 14px; align-items: baseline }
 .beat .n { font: 800 15px var(--display); color: var(--green) }
@@ -77,6 +75,7 @@ figcaption { font: 500 12.5px/1.5 var(--mono); color: var(--muted) }
 .anno { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 34px; align-items: start }
 .shot { position: relative; border-radius: 30px; border: 8px solid #1A1F2C; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -32px rgba(20,40,30,.5) }
 .pin { position: absolute; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 13px/26px var(--display); text-align: center; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3); cursor: pointer; padding: 0 }
+.pin::after { content: ""; position: absolute; inset: -9px; border-radius: 50% }
 .pin.good { background: var(--green) }
 .pin[aria-pressed="true"] { background: var(--spark); color: var(--ink); transform: translate(-50%, -50%) scale(1.15) }
 .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: n }
@@ -105,28 +104,20 @@ ul.pain b { display: block; font-family: var(--display); font-size: 17px; margin
 .subj span { font: 500 12px var(--mono); color: var(--muted) }
 
 /* 02 principles */
-.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px }
-.pr { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 18px 18px 16px; display: grid; gap: 8px; align-content: start }
-.pr .q { font: 800 25px/1.1 var(--display); letter-spacing: -.02em }
-.pr .a { font: 500 12px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--green) }
-.pr p { font-size: 15.5px; line-height: 1.45; color: var(--ink2) }
-.sitx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start }
-.chips { display: grid; gap: 12px; grid-column: 1 / -1 }
-.chips .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
-.chips .row > span { font: 500 11.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); width: 84px; flex: none }
 .chip { border: 1px solid var(--rule); background: var(--card); border-radius: 999px; padding: 5px 11px; font: 600 13px var(--display); cursor: pointer; color: var(--ink2) }
 .chip:hover { border-color: #B9BFB7 }
 .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink) }
 .chip.r[aria-pressed="true"] { background: var(--red); border-color: var(--red) }
 .chip.w[aria-pressed="true"] { background: var(--blue); border-color: var(--blue) }
-.side-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap }
-.side-h b { font: 700 15px var(--display) }
-.changed { font: 500 12px var(--mono); color: var(--muted) }
-.changed.same { color: var(--red) }
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px }
 .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: r }
-.rule { border-top: 2px solid var(--ink); padding-top: 10px; display: grid; gap: 4px; font-size: 15.5px; line-height: 1.45; color: var(--ink2) }
+.rule { border-top: 2px solid var(--ink); padding-top: 10px; display: grid; gap: 4px; align-content: start; font-size: 15.5px; line-height: 1.45; color: var(--ink2) }
 .rule b { font: 700 16.5px var(--display); color: var(--ink) }
+.rule em { font: 500 11px var(--mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+.prio5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px }
+.prio5 div { border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; font: 500 13.5px/1.3 var(--app) }
+.prio5 b { font: 600 15px var(--app) }
+.prio5 .r { background: #FBEEEE; color: #B42318 } .prio5 .a { background: #FFF7E8; color: #B45309 } .prio5 .b { background: #EEF4FF; color: #1D4ED8 } .prio5 .g { background: #EBF8F0; color: #1A7F4B } .prio5 .n { background: #F1F3F6; color: #475569 }
 
 /* App ground + cards */
 .ph { padding: 12px; border-radius: 18px; background: #F2F4F7; border: 1px solid #E3E7EE; width: 100%; max-width: 372px; position: relative }
@@ -171,6 +162,7 @@ ul.pain b { display: block; font-family: var(--display); font-size: 17px; margin
 .t-b { background: rgba(29,78,216,.06); border-left: 3px solid #1d4ed8 } .t-b .nd-step-h { color: #1e3a8a }
 .t-r { background: rgba(185,28,28,.06); border-left: 3px solid #b91c1c } .t-r .nd-step-h { color: #7f1d1d }
 .t-n { background: #f6f8fa; border-left: 3px solid #64748b } .t-n .nd-step-h { color: #334155 }
+.t-a { background: rgba(217,119,6,.07); border-left: 3px solid #c2820a } .t-a .nd-step-h { color: #92400e }
 .nd-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px }
 .nd-stg { display: flex; flex-direction: column; gap: 6px; padding: 6px 0; margin: -6px 0; border-radius: 6px; text-align: left }
 .nd-stg span { font-size: 10.5px; font-weight: 500; color: var(--nd-mute2); white-space: nowrap }
@@ -227,27 +219,11 @@ table.btns td:last-child { font: 600 13px var(--app); color: #0F5FD6; white-spac
 .verdict.bad { background: var(--red-soft); color: #7F1D1D }
 .verdict.ok { background: var(--green-soft); color: #14532D }
 .navrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
+.vars { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.vars > span { font: 500 11.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-right: 4px }
+.vars .same { font: 500 12px var(--mono); color: var(--red); text-transform: none; letter-spacing: 0; margin-left: 6px }
 
 /* 04 constraint */
-.made { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px }
-.made .pr .q { font-size: 34px }
-.sim { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 26px; align-items: start }
-.ctl { display: grid; gap: 16px }
-.ctl label { display: grid; gap: 6px; font: 600 14px var(--display) }
-.ctl select { font: 500 14px var(--app); padding: 9px 10px; border-radius: 10px; border: 1px solid #CDD3CB; background: #fff; color: var(--ink); width: 100% }
-.why { font-size: 15.5px; line-height: 1.5; color: var(--ink2); background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; display: grid; gap: 8px }
-.why b { font-family: var(--display) }
-.prio { display: grid; gap: 4px; font: 500 12.5px/1.35 var(--mono); color: var(--muted) }
-.prio span.on { color: var(--ink); font-weight: 700 }
-.lines { display: grid; gap: 4px; font: 500 11.5px var(--app); color: var(--nd-ink3) }
-.lines div { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; background: #F6F8FA }
-.lines b { font-weight: 600; color: var(--nd-ink2) }
-.approved { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; background: var(--ink); color: #fff; border-radius: 22px; padding: 26px 28px }
-.approved .seal { width: 84px; height: 84px; border-radius: 50%; background: var(--spark); color: var(--ink); display: grid; place-items: center; font: 800 13px/1.1 var(--display); text-align: center; text-transform: uppercase; letter-spacing: .04em }
-.approved h3 { color: #fff; font-size: 26px }
-.approved p { color: #D7DBE0; font-size: 16.5px; line-height: 1.5; margin-top: 6px }
-.approved ul { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px }
-.approved li { font: 600 13px var(--display); border: 1px solid #4B5260; border-radius: 999px; padding: 5px 12px; color: #fff }
 
 /* 05 evolution */
 .evo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
@@ -298,7 +274,7 @@ table.btns td:last-child { font: 600 13px var(--app); color: #0F5FD6; white-spac
 .caveat { font-size: 15px; line-height: 1.5; color: var(--ink2); border-left: 3px solid var(--rule); padding-left: 14px; max-width: 760px }
 
 /* 07 impact */
-.hyp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: center }
+.impact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: center }
 .big { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; font-variant-numeric: tabular-nums }
 .big s { font: 800 54px/1 var(--display); color: var(--old); text-decoration: none; letter-spacing: -.03em }
 .big b { font: 800 72px/1 var(--display); letter-spacing: -.04em }
@@ -309,7 +285,7 @@ table.btns td:last-child { font: 600 13px var(--app); color: #0F5FD6; white-spac
 .measure li::before { content: '→'; font-family: var(--mono); color: var(--green) }
 .reflect { display: grid; grid-template-columns: 1fr 1fr; gap: 28px }
 .reflect ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16.5px; line-height: 1.5 }
-.next { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+.next { display: grid; grid-template-columns: 1fr; gap: 14px }
 .next a { display: grid; gap: 4px; padding: 18px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--rule); text-decoration: none; color: var(--ink) }
 .next a:hover { border-color: var(--ink) }
 .next a b { font: 800 22px var(--display); letter-spacing: -.02em }
@@ -317,11 +293,11 @@ table.btns td:last-child { font: 600 13px var(--app); color: #0F5FD6; white-spac
 footer { padding: 30px 0 60px; font: 500 12.5px/1.6 var(--mono); color: var(--muted) }
 
 @media (max-width: 900px) {
-  .hero, .anno, .anat, .sim, .tix, .sitx, .hyp { grid-template-columns: 1fr }
-  .hero .pair { order: 2 }
-  .hero .strip { order: 3 }
+  .anno, .anat, .tix, .impact, .payoff, .loans { grid-template-columns: 1fr }
+  .hero { grid-template-columns: 1fr; grid-template-areas: "a" "pair" "b" "strip" }
   ul.pain, .facts, .method { grid-template-columns: 1fr 1fr }
-  .three, .rules, .made, .evo, .wrong, .res, .quotes, .finds, .reflect, .next, .two { grid-template-columns: 1fr }
+  .prio5 { grid-template-columns: 1fr 1fr 1fr }
+  .rules, .evo, .wrong, .res, .quotes, .finds, .reflect, .next, .two { grid-template-columns: 1fr }
   .anno .shot { max-width: 330px }
   .strip { grid-template-columns: 1fr }
   .steps { grid-template-columns: repeat(6, minmax(0, 1fr)) }
@@ -330,10 +306,62 @@ footer { padding: 30px 0 60px; font: 500 12.5px/1.6 var(--mono); color: var(--mu
   .vs { grid-template-columns: 1fr }
   .meta { grid-template-columns: repeat(2, auto) }
   ul.pain, .facts, .method { grid-template-columns: 1fr }
-  .approved { grid-template-columns: 1fr }
-  .chips .row > span { width: 100% }
+  .prio5 { grid-template-columns: 1fr 1fr }
   section { padding: 56px 0 }
   .words li { grid-template-columns: 1fr }
+}
+/* glossary terms */
+.gl { border-bottom: 1.5px dotted currentColor; cursor: help; position: relative; outline-offset: 2px }
+.gl:hover::after, .gl:focus::after { content: attr(data-g); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: max-content; max-width: 250px; background: var(--ink); color: #fff; font: 500 13px/1.4 var(--display); letter-spacing: 0; text-transform: none; padding: 9px 11px; border-radius: 10px; z-index: 30; white-space: normal; box-shadow: 0 8px 20px rgba(0,0,0,.18) }
+/* every loan type */
+.loans { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 26px; align-items: center; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 20px 22px }
+.loans-t { display: grid; gap: 6px } .loans-t h3 { font-size: 20px } .loans-t p { font-size: 16px; line-height: 1.5; color: var(--ink2) }
+.loans-v { display: grid; gap: 14px } .loans-v > div { display: grid; gap: 6px }
+.lb { display: flex; gap: 10px }
+.lb i { flex: var(--n); display: grid; gap: 5px; font: 500 11px var(--app); font-style: normal; color: #6b7688; min-width: 0 }
+.lb i::after { content: ""; height: 4px; border-radius: 2px; background: repeating-linear-gradient(90deg, #cfd6de 0 calc(100% / var(--n) - 2px), transparent 0 calc(100% / var(--n))) }
+/* the dashboard */
+.live { margin: 6px auto 0; display: grid; justify-items: center; gap: 12px }
+.live img { width: 330px; max-width: 86vw }
+.live figcaption { max-width: 440px; text-align: center }
+.live figcaption b { color: var(--ink) }
+/* evolution extras */
+.score { display: flex; gap: 3px; height: 10px } .score i { border-radius: 3px }
+.mini .note.r { color: #7f1d1d; background: rgba(185,28,28,.06); border-left-color: #b91c1c }
+/* impact payoff */
+.payoff { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 30px; align-items: center; background: var(--ink); color: #fff; border-radius: 22px; padding: 30px 32px }
+.po-n { display: grid; gap: 12px }
+.po-big { display: flex; align-items: baseline; gap: 18px; font-variant-numeric: tabular-nums }
+.po-big s { font: 800 clamp(56px, 8vw, 96px)/1 var(--display); color: #5b6270; text-decoration: none; letter-spacing: -.04em }
+.po-big b { font: 800 clamp(96px, 13vw, 168px)/.9 var(--display); color: var(--spark); letter-spacing: -.05em }
+.po-ar { font: 500 clamp(26px, 4vw, 42px) var(--mono); color: #8a909b }
+.po-n p { color: #D7DBE0; font-size: 16.5px; line-height: 1.5 } .po-n p b { color: #fff }
+.payoff .tag2 { justify-self: start; background: rgba(255,217,74,.14); color: var(--spark) }
+.payoff .measure li { color: #D7DBE0 } .payoff .measure li::before { color: var(--spark) }
+@media (max-width: 900px) { .loans, .payoff { grid-template-columns: 1fr } }
+.anno-r { display: grid; gap: 22px; align-content: start }
+.anno-r ul.pain { grid-template-columns: 1fr 1fr; gap: 14px }
+.pair .arrow { font: 500 11.5px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--green) }
+.notes li:focus-visible { outline: 2px solid var(--green) }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+.gl:hover::after, .gl:focus::after { max-width: min(250px, 80vw) }
+.lb i { white-space: normal; overflow-wrap: anywhere }
+@media (max-width: 640px) { .chart .legend { display: none } .lb i { font-size: 9.5px } .steps button { height: 44px } .chip { padding: 10px 12px } .anno-r ul.pain { grid-template-columns: 1fr } .gl:hover::after, .gl:focus::after { left: 0; transform: none } }
+/* phone: pick one card at a time */
+.pick { display: none; justify-self: start }
+.chart .rows { display: none; gap: 12px }
+.chart .rows div { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font: 600 14px/1.3 var(--display) }
+.chart .rows span { font: 500 13px var(--mono); color: var(--muted); white-space: nowrap }
+.chart .rows span b { color: var(--green) }
+.chart .rows i { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--green) var(--nw), #EEF0EC 0) }
+@media (max-width: 640px) {
+  .pick { display: inline-flex }
+  .vs[data-show="new"] > div:first-child, .tl-cards[data-show="new"] > div:first-child { display: none }
+  .vs[data-show="old"] > div:last-child, .tl-cards[data-show="old"] > div:last-child { display: none }
+  .chart svg { display: none } .chart .rows { display: grid }
+  .hero h1 { font-size: 42px } .hero .kick { margin-top: 12px }
+  .hero .pair .ph { padding: 8px }
+  .payoff { padding: 24px 20px }
 }
 /* Reading mode */
 .modebar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; background: rgba(251,251,248,.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule) }
@@ -363,7 +391,7 @@ footer { padding: 30px 0 60px; font: 500 12.5px/1.6 var(--mono); color: var(--mu
 .tl-story .k { font: 500 12px/1.9 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--green) }
 .tl-story p { font-size: 17.5px; line-height: 1.5 }
 @media (max-width: 900px) { .tl-nums { grid-template-columns: 1fr 1fr } }
-@media (max-width: 640px) { .tl-nums, .tl-cards { grid-template-columns: 1fr } .tl-chips button b { display: none } .tl-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; padding: 2px 4px } .tl-chips button { flex: none } .tl-story li { grid-template-columns: 1fr; gap: 4px } .modebar .label { display: none } }
+@media (max-width: 640px) { .tl-nums, .tl-cards { grid-template-columns: 1fr } .tl-chips button b { display: none } .tl-chips { flex-wrap: wrap } .tl-chips button { flex: none } .tl-story li { grid-template-columns: 1fr; gap: 4px } .modebar .label { display: none } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
 </style>
 </head>
@@ -378,60 +406,62 @@ footer { padding: 30px 0 60px; font: 500 12.5px/1.6 var(--mono); color: var(--mu
     <div class="tl-head">
       <p class="label">TL;DR · Rupyy · 2026 · <span style="color:var(--green)">Shipped</span></p>
       <h1>One status. Twelve situations.</h1>
-      <p class="tl-lede">I redesigned Rupyy's Sales case card around the three questions business managers (BMs) ask. It shipped to every loan type, and <span class="mark">“where is my case?” tickets fell from 98 to 12 a month.</span></p>
-      <div class="meta"><div><span class="label">Role</span><b>Research, design, test</b></div><div><span class="label">Users</span><b>Sales BMs</b></div><div><span class="label">Scope</span><b>All loan types</b></div></div>
+      <p class="tl-lede">I redesigned Rupyy's Sales case card around the three questions business managers (BMs) ask. It shipped to every loan type, and <span class="mark">“where is my case?” tickets fell from about 99 a month to 12 in October, its first full month live.</span></p>
+      <div class="meta"><div><span class="label">Role</span><b>Research, design, test</b></div><div><span class="label">Team</span><b>PM, developers</b></div><div><span class="label">Time</span><b>Sep–Oct 2026</b></div><div><span class="label">Users</span><b>Sales BMs</b></div><div><span class="label">Scope</span><b>All loan types</b></div></div>
     </div>
     <div class="tl-nums">
-      <div class="stat"><b>98 → 12</b><span>visibility tickets a month, −88%, in the first full month after launch</span></div>
-      <div class="stat"><b>32% → 93%</b><span>of answers knew what to do next, old card vs new</span></div>
+      <div class="stat"><b>99 → 12</b><span>“where is my case?” tickets a month: Jul–Aug average vs October, the first full month live. −88%.</span></div>
+      <div class="stat"><b>32% → 93%</b><span>of answers named the right next step, old card vs new (6 BMs, informal)</span></div>
       <div class="stat"><b>57% → 10%</b><span>would call someone or raise a ticket</span></div>
-      <div class="stat"><b>6 of 6</b><span>BMs preferred the new card</span></div>
     </div>
     <div class="tl-try">
       <div class="tl-try-h">
         <span class="label">Try it · the 7 situations BMs were tested on</span>
         <div class="tl-chips" role="group" aria-label="Test situations" id="tlChips"></div>
       </div>
-      <div class="tl-cards">
+      <div class="tl-cards" id="tlVs">
         <div><span class="tag"><i style="background:var(--old)"></i>Old card</span><div class="ph" id="tlOld"></div><div class="verdict" id="tlOV"></div></div>
         <div><span class="tag"><i style="background:var(--green)"></i>New card · tap a stage</span><div class="ph nd" id="tlNew"></div><div class="verdict ok" id="tlNV"></div></div>
       </div>
       <div class="tl-score" id="tlScore" aria-live="polite"></div>
+      <p class="src">On the cards: RTO is the team that transfers the car’s registration (“transfer” above). TU is the sale papers (transaction undertaking). PDD is the documents due after disbursal. Doc Checker checks a filed case.</p>
     </div>
     <ol class="tl-story">
-      <li><span class="k">Problem</span><p>The card showed the system's status. “Open · Open” covered twelve different situations, rejections included, and Payment Box and RTO collapsed into one pill. 197 of the 265 visibility tickets (74%) asked something the card couldn't say.</p></li>
-      <li><span class="k">Insight</span><p>BMs ask three things, in order: Whose move? What exactly? How far? Each got a fixed place on the card.</p></li>
-      <li><span class="k">Design</span><p>A colour-coded owner line, one plain sentence with no names or system codes, four stages (Disbursal, TU, Payments, RTO) that open a checklist, and a left button that follows the case.</p></li>
-      <li><span class="k">Proof</span><p>An informal test with 6 BMs, 84 answers. The newest BMs on the new card (86% right) beat experienced BMs on the old one (43%). The Product Head approved it for every loan type.</p></li>
-      <li><span class="k">Next</span><p>The Parallel moment is still the weakest (75%): an RTO line that says when nothing is needed from the BM.</p></li>
+      <li><span class="k">Problem</span><p>The card showed the system's status. “Open · Open” covered twelve situations, rejections included, and the payment and transfer teams' work collapsed into one status pair. 197 support tickets in two months asked something the card couldn't say.</p></li>
+      <li><span class="k">Design</span><p>BMs ask three things: whose move, what exactly, how far. The card answers them in order: a colour-coded owner line, one plain sentence with the live details, four stages that open a checklist, and a button that follows the case.</p></li>
+      <li><span class="k">Constraint</span><p>The developers allowed one fixed message per status. I scored 15 moments under that rule (8 worse, 4 better), kept the wins, and we added new statuses where it lost.</p></li>
+      <li><span class="k">Proof</span><p>6 BMs, 84 card readings. In the three situations where the old card could show the answer, right next steps went from 75/50/75% to 92/92/100% (informal test). The Product Head approved it for every loan type; it went live on 1 October.</p></li>
+      <li><span class="k">Next</span><p>The weakest moment is still payment and transfer running at once (75%): the transfer line should say when nothing is needed from the BM.</p></li>
     </ol>
-    <button class="btn" type="button" id="toFull" style="justify-self:start">Read the full story →</button>
+    <div class="navrow"><button class="btn" type="button" id="toFull">Read the full story →</button><a class="btn" href="/case-study/rupyy-design-system" style="text-decoration:none">Next case study: The design kitchen →</a></div>
   </div>
 </div>
 <div id="full">
 <header class="hero">
-  <div>
+  <div class="hero-a">
     <p class="label">Case study · Rupyy · 2026 · <span style="color:var(--green)">Shipped</span></p>
     <h1 style="margin-top:14px">One status.<br>Twelve situations.</h1>
     <p class="kick">A case card that tells a <span class="mark">BM whose move it is.</span></p>
-    <p class="dek">Rupyy's business managers (BMs) follow every car loan from a card on their phone. The old card showed the system's status. I rebuilt it around the three questions BMs actually ask, tested it with six of them, and shipped it for every loan type.</p>
-    <div class="meta">
-      <div><span class="label">Role</span><b>Research, design, test</b></div>
-      <div><span class="label">Time</span><b>Sep–Nov 2026</b></div>
-      <div><span class="label">Users</span><b>Sales BMs</b></div>
-      <div><span class="label">Scope</span><b>All loan types</b></div>
-    </div>
   </div>
-  <div class="pair" aria-label="The same rejected bypass on the old card and on the new card">
+  <div class="pair" role="group" aria-label="The same rejected bypass on the old card and on the new card">
     <span class="tag"><i style="background:var(--old)"></i>Before · a rejected bypass</span>
     <div class="ph" id="heroOld"></div>
-    <span class="arrow" aria-hidden="true">↓</span>
+    <span class="arrow">↓ same case, new card</span>
     <span class="tag"><i style="background:var(--green)"></i>After · the same case</span>
     <div class="ph nd" id="heroNew"></div>
   </div>
+  <div class="hero-b">
+    <p class="dek">Rupyy's business managers (BMs) follow every car loan from a card on their phone. The old card showed the system's status. I rebuilt it around the three questions BMs actually ask, worked the build out with the PM and developers, tested it with six BMs, and shipped it for every loan type.</p>
+    <div class="meta">
+      <div><span class="label">Role</span><b>Research, design, test</b></div>
+      <div><span class="label">Team</span><b>PM, developers</b></div>
+      <div><span class="label">Time</span><b>Sep–Oct 2026</b></div>
+      <div><span class="label">Users</span><b>Sales BMs, all loan types</b></div>
+    </div>
+  </div>
   <div class="strip">
-    <div class="stat"><b>98 → 12</b><span>“where is my case?” tickets a month, in the first full month after launch</span></div>
-    <div class="stat"><b>32% → 93%</b><span>of answers knew what to do next, old card vs new (6 BMs, informal test)</span></div>
+    <div class="stat"><b>99 → 12</b><span>“where is my case?” tickets a month: Jul–Aug average vs October, the first full month live. −88%.</span></div>
+    <div class="stat"><b>32% → 93%</b><span>of answers named the right next step, old card vs new (6 BMs, informal test)</span></div>
     <div class="stat"><b>6 of 6</b><span>BMs preferred the new card in testing. It shipped to every loan type.</span></div>
   </div>
 </header>
@@ -439,8 +469,8 @@ footer { padding: 30px 0 60px; font: 500 12.5px/1.6 var(--mono); color: var(--mu
 <section aria-labelledby="h01">
   <div class="beat"><span class="n">01</span><span class="label">The tension</span></div>
   <div class="col">
-    <h2 id="h01">Four teams. One loan. One pill.</h2>
-    <p>A used-car loan at Rupyy passes through Sales, the Doc Checker, Payment Box and RTO. Before disbursal it can wait on approvers for bypasses and deferrals. After disbursal, Payment Box and RTO work on the same case at the same time. The BM owns the customer the whole way, and their only window into all of it was this card.</p>
+    <h2 id="h01">Four teams. One loan. One status pair.</h2>
+    <p>A used-car loan at Rupyy passes through Sales, the <span class="gl" tabindex="0" data-g="The team that checks a filed case against its documents before the loan is paid out.">Doc Checker</span>, <span class="gl" tabindex="0" data-g="The team that checks and releases payments to the dealer and seller, maker first, then checker.">Payment Box</span> and <span class="gl" tabindex="0" data-g="Regional Transport Office. At Rupyy, the team that transfers the car's registration to the buyer.">RTO</span>. Before disbursal it can wait on approvers for <span class="gl" tabindex="0" data-g="Permission from an approver to continue when a check fails, like the applicant's age or a PAN already on another loan.">bypasses</span> and <span class="gl" tabindex="0" data-g="Permission to hand in a document later than the rules require.">deferrals</span>. After disbursal, Payment Box and RTO work on the same case at the same time. The BM owns the customer the whole way, and their only window into all of it was this card.</p>
   </div>
   <div class="desk">
     <div class="anno">
@@ -448,31 +478,31 @@ footer { padding: 30px 0 60px; font: 500 12.5px/1.6 var(--mono); color: var(--mu
         <div class="shot" id="shot">
           <img src="old-dash.jpg" width="720" height="1440" alt="The old Sales dashboard: a green header, three quick-filter tiles (PDD Overdue, Discrepancies, PDD Pending) and case cards that each show a status pill, a sub-status tag, and Resume and Take Action links.">
         </div>
-        <figcaption>The Sales dashboard in Figma before this project. Tap a number.</figcaption>
+        <figcaption>The Sales dashboard in Figma before this project. The same card served every loan type. Tap a number.</figcaption>
       </figure>
-      <ol class="notes" id="notes"></ol>
-    </div>
-  </div>
-  <ul class="pain">
+      <div class="anno-r"><ol class="notes" id="notes"></ol>
+      <ul class="pain">
     <li><b>Rejections are invisible</b>A rejected bypass reads exactly like a draft. The BM finds out when they call.</li>
     <li><b>Parallel work collapses</b>After disbursal, payment and RTO move at once. The card has room for one pill pair.</li>
     <li><b>Buttons ignore the case</b>Resume is live on a case that is waiting on someone else.</li>
     <li><b>No sense of distance</b>Nothing says how much of the loan is done, or what comes next.</li>
-  </ul>
+  </ul></div>
+    </div>
+  </div>
+
 
   <div class="sub">
     <div class="col">
       <h3>The tickets said it first.</h3>
-      <p>In September I read all 2,485 sales support tickets from July and August, every subject line, with the support team's labels hidden. Three themes were BMs asking where a case was, or why it hadn't moved.</p>
+      <p>In September I read all 2,485 sales support tickets from July and August, every subject line, with the support team's labels hidden. 265 were about seeing a case. 197 of those fell into three themes the new card now answers on its face.</p>
     </div>
     <div class="tix">
       <div class="bars" id="bars"></div>
       <div class="subjects">
         <span class="label">Real subject lines</span>
         <div class="subj"><q>##### | New Car | Case Stuck for Disbursal</q><span>open 358.5 hours · 27 messages</span></div>
-        <div class="subj"><q>Re: Case is not reflecting in BM’s UJ Dashboard.</q><span>open 142.8 hours · 11 messages</span></div>
         <div class="subj"><q>Disbursal pending // #####</q><span>open 43.2 hours · 22 messages</span></div>
-        <p class="src">Source: my Sales ticket analysis, 2,485 tickets from 745 people, 2 Jul – 31 Aug 2026. Case-hours are directional. Loan IDs masked.</p>
+        <p class="src">Source: my Sales ticket analysis, 2,485 tickets from 745 people, 2 Jul – 31 Aug 2026. Hours open are directional. Loan IDs masked.</p>
       </div>
     </div>
   </div>
@@ -482,69 +512,97 @@ footer { padding: 30px 0 60px; font: 500 12.5px/1.6 var(--mono); color: var(--mu
   <div class="beat"><span class="n">02</span><span class="label">The insight</span></div>
   <div class="col">
     <h2 id="h02">Status is the system’s word. BMs ask three questions.</h2>
-    <p>Every one of those tickets asks one of three things. I gave each a fixed place on the card, in the order a BM reads it.</p>
+    <p>Read together, those tickets ask three things: <b>Whose move? What exactly? How far?</b> Each got a fixed place on the card, in the order a BM reads it.</p>
+    <p>The system couldn't answer them. I mapped every situation a BM can be in against the status pair it shows under, and the pairs were never built to say whose move it is.</p>
   </div>
-  <div class="three">
-    <div class="pr"><span class="a">The owner line</span><span class="q">Whose move?</span><p>Your step, Pending approval, In progress, Approval rejected. The colour says whether it's on the BM.</p></div>
-    <div class="pr"><span class="a">The note</span><span class="q">What exactly?</span><p>One plain sentence: what happened and what comes next. No approver names, no system codes.</p></div>
-    <div class="pr"><span class="a">The progress bar</span><span class="q">How far?</span><p>Four stages a BM already knows: Disbursal, TU, Payments, RTO. Tap one for its checklist.</p></div>
+  <div class="facts">
+    <div class="stat"><b>13</b><span>status and sub-status pairs in the system</span></div>
+    <div class="stat"><b>39</b><span>situations a BM can be in across the whole loan, twelve of them before filing</span></div>
+    <div class="stat"><b>22</b><span>of them are an approval or a rejection</span></div>
+    <div class="stat"><b>Up to 3</b><span>tracks can be live on one case at once: Sales, Payment and RTO</span></div>
   </div>
+  <p class="src">From the mapping workbook I built from the status sheet. 17 situations appear under more than one pair.</p>
+</section>
 
-  <div class="sub">
-    <div class="col">
-      <h3>“Open · Open”, twelve ways.</h3>
-      <p>Before filing, one status pair covers a draft, six kinds of wait and five kinds of rejection. Both cards start on the draft. Pick a wait or a rejection: only one of them notices.</p>
+<section aria-labelledby="h04">
+  <div class="beat"><span class="n">03</span><span class="label">How it got here</span></div>
+  <div class="col">
+    <h2 id="h04">One constraint, three versions.</h2>
+    <p>The first card wrote every sentence from the case. Then the developers set a rule: no live data, one fixed message per status. Rather than argue, I rebuilt the card under it to see what we would lose.</p>
+  </div>
+  <div class="evo">
+    <div class="ver">
+      <span class="k">v1 · early September · Journey Studio</span>
+      <h4>Written from the case</h4>
+      <p>Each card wrote its own sentence from the case: what was rejected and why, which fields, the amount.</p>
+      <div class="mini"><div class="note">Net amount (₹5,00,000) doesn’t match the DO (₹5,20,000). Fix the amount.</div></div>
     </div>
-    <div class="desk">
-      <div class="sitx">
-        <div class="chips" id="chips"></div>
-        <div style="display:grid;gap:10px;justify-items:start">
-          <div class="side-h" style="width:100%;max-width:372px"><b>Old card</b><span class="changed" id="oldChanged" aria-live="polite"></span></div>
-          <div class="ph" id="sitOld"></div>
-        </div>
-        <div style="display:grid;gap:10px;justify-items:start">
-          <div class="side-h" style="width:100%;max-width:372px"><b>New card</b><span class="changed" id="newChanged" aria-live="polite"></span></div>
-          <div class="ph nd" id="sitNew"></div>
-        </div>
+    <div class="ver">
+      <span class="k">v2 · September · the developers' rule</span>
+      <h4>One fixed message per status</h4>
+      <p>One message per status pair, no live data. I walked 15 moments of one case through both versions and scored each one.</p>
+      <div class="mini">
+        <div class="score" role="img" aria-label="15 moments: 8 worse, 4 better, 3 the same"><i style="flex:8;background:var(--red)"></i><i style="flex:4;background:var(--green)"></i><i style="flex:3;background:var(--old)"></i></div>
+        <div class="rowx"><span><b>8</b> worse · <b>4</b> better · <b>3</b> same</span></div>
+        <div class="rowx"><span>Every bypass wait and rejection fell back to one card: Open · Open</span></div>
       </div>
     </div>
-    <div class="facts">
-      <div class="stat"><b>13</b><span>status and sub-status pairs in the system</span></div>
-      <div class="stat"><b>39</b><span>situations a BM can actually be in</span></div>
-      <div class="stat"><b>22</b><span>of them are an approval or a rejection</span></div>
-      <div class="stat"><b>Up to 3</b><span>situations can be live on one case at once</span></div>
+    <div class="ver now">
+      <span class="k">v3 · live 1 October</span>
+      <h4>New statuses, one priority order</h4>
+      <p>I kept v2's four wins. With the PM and developers, we added statuses where v2 lost, mapped them to the schema, and brought live details back: amounts, flagged fields and the approver's remark.</p>
+      <div class="mini"><div class="note r">Approval rejected · Remark: “PAN matches an active loan. Attach the closure letter for the old loan.”</div></div>
     </div>
-    <p class="src">From the mapping workbook I built from the status sheet: every situation against the pair it lives under. 17 situations appear under more than one pair.</p>
   </div>
 
   <div class="sub">
-    <div class="col"><h3>Three rules decide what the card says.</h3></div>
-    <div class="rules">
-      <div class="rule"><b>1 · Cancellation overrides</b>A cancellation in progress, or money returned to the bank, replaces everything else on the card.</div>
-      <div class="rule"><b>2 · Your step first</b>If anything needs the BM, the card shows only that, one message each.</div>
-      <div class="rule"><b>3 · Otherwise, one wait</b>Everything the BM can't act on folds into one line about who has the case.</div>
+    <div class="col"><h3>What the constraint exposed in v1.</h3></div>
+    <div class="wrong">
+      <div><b>Win 1 · “Your step” on a case someone else held</b>v1 said “Your step” while the Doc Checker had the case. v2 named the owner instead, and that stayed.</div>
+      <div><b>Wins 2 and 3 · No state for an RTO pendency or a payment flag</b>v1 kept saying “Disbursed” when the RTO Coordinator or Payment Box needed something. v2 turned the card red and opened the fix; that stayed too.</div>
+      <div><b>Win 4 · Every track at once</b>Once payment and RTO ran together, v1 had four equal blocks. v2 led with the one the BM had to act on; that became the priority order.</div>
     </div>
   </div>
 </section>
 
 <section aria-labelledby="h03">
-  <div class="beat"><span class="n">03</span><span class="label">The design</span></div>
+  <div class="beat"><span class="n">04</span><span class="label">The design</span></div>
   <div class="col">
     <h2 id="h03">One card, read top to bottom.</h2>
-    <p>Same footprint as the old card, same app styles. The difference is what each line is for.</p>
+    <p>Same app styles, a taller card. A dashboard screen now fits two cases instead of three; in exchange, the answer is on the card instead of behind a call. Each line answers one of the three questions.</p>
   </div>
   <div class="desk">
     <div class="anat">
       <div class="ph nd" id="anat"></div>
       <ol>
         <li><i>1</i><div><b>Who it is</b>Customer, loan type and case number, plus the RTO Coordinator once one is assigned.</div></li>
-        <li><i>2</i><div><b>Whose move</b>Four colours, one meaning each.<div class="tones"><span style="background:rgba(70,190,136,.12);color:#1a5c3a">Your step</span><span style="background:rgba(29,78,216,.08);color:#1e3a8a">Pending · In progress</span><span style="background:rgba(185,28,28,.08);color:#7f1d1d">Rejected · Discrepancy</span><span style="background:#eef1f4;color:#334155">Closed</span></div></div></li>
-        <li><i>3</i><div><b>What happened, in plain words</b>A rejection carries the approver's remark. The BM never sees “MIS”, “LB Pro” or a person's name.</div></li>
-        <li><i>4</i><div><b>How far</b>Each segment is a step: green done, amber now, red stuck. Tap a stage to open its checklist.</div></li>
-        <li><i>5</i><div><b>The button follows the case</b>Fix discrepancy, Resolve pendency, Raise payment. When there's nothing to do, Resume is greyed out.</div></li>
+        <li><i>2</i><div><b>Whose move?</b>The situation in a few words, coloured by who has to act. When several tracks are live, the highest one leads (order below).</div></li>
+        <li><i>3</i><div><b>What exactly?</b>One plain sentence: what happened and what comes next, with the live details: the approver's remark, the fields, the amount, the days left.</div></li>
+        <li><i>4</i><div><b>How far?</b>Four stages a BM already knows: Disbursal, <span class="gl" tabindex="0" data-g="Transaction undertaking: the papers buyer, seller and dealer e-sign before the payment can be raised.">TU</span>, Payments, RTO. Each segment is a step: green done, amber now, red stuck. Tap a stage for its checklist, where the tracks that didn't lead keep their one-line status.</div></li>
+        <li><i>5</i><div><b>The left button follows the case</b>It opens the fix, or greys out when nothing is the BM's to do (table below). Take Action stays the same on every card: it holds what a BM can do at any point, like uploading a document, raising a ticket, or cancelling the case.</div></li>
       </ol>
     </div>
   </div>
+  <div class="sub">
+    <div class="col"><h3>Up to three tracks, one message.</h3><p>Sales, Payment and RTO can each be mid-way at once. Only one of them gets the card's sentence. This is the order, and it sets the colour of the owner line.</p></div>
+    <div class="prio5" aria-label="Priority for the message">
+      <div class="r"><b>1 · Red</b>Blocked on you</div>
+      <div class="a"><b>2 · Amber</b>Your next step</div>
+      <div class="b"><b>3 · Blue</b>With others</div>
+      <div class="g"><b>4 · Green</b>Done</div>
+      <div class="n"><b>5 · Grey</b>Closed</div>
+    </div>
+    <p class="src">On a tie, Sales goes first, then Payment, then RTO.</p>
+    <div class="rules">
+      <div class="rule"><em>1 · Replace</em><b>Only the latest state per track</b>Within a track the new state replaces the old one. History lives in the stage checklist, not on the card.</div>
+      <div class="rule"><em>2 · Lead</em><b>One full message</b>The highest-priority state across the tracks gets the sentence, the owner label and the button.</div>
+      <div class="rule"><em>3 · Demote</em><b>Others become one line</b>Every other active track keeps a one-line status in its stage checklist (“Payment Box · Maker checking”). Tracks that haven't started don't show.</div>
+      <div class="rule"><em>4 · Flag</em><b>Demoted but still yours</b>If a demoted line still needs the BM, like originals pending under a payment discrepancy, it gets a “Needs you” tag so it isn't lost. Tap RTO on the TU signed card above.</div>
+      <div class="rule"><em>5 · Merge</em><b>Same value shows once</b>When one state lands on several tracks, the card says it once.</div>
+      <div class="rule"><em>6 · Override</em><b>Cancellation replaces everything</b>Once a cancellation starts, the payment and RTO lines and the stage bar hide. Only the cancellation message shows.</div>
+    </div>
+  </div>
+
   <div class="two">
     <div>
       <h3 style="margin-bottom:12px">The left button, by situation</h3>
@@ -558,8 +616,8 @@ footer { padding: 30px 0 60px; font: 500 12.5px/1.6 var(--mono); color: var(--mu
           <tr><td>RTO pendency, or originals pending</td><td>Resolve pendency</td></tr>
           <tr><td>RTO check running</td><td>Add seller details</td></tr>
           <tr><td>TU signed</td><td>Raise payment</td></tr>
-          <tr><td>Float rejected</td><td>Re-raise Float</td></tr>
-          <tr><td>Waiting on anyone else</td><td style="color:#6B7380">Resume (inactive)</td></tr>
+          <tr><td><span class="gl" tabindex="0" data-g="A special approval to release a payment when the ledger is short of the amount.">Float</span> rejected</td><td>Re-raise Float</td></tr>
+          <tr><td>Waiting on anyone else</td><td style="color:var(--muted)">Resume, greyed out</td></tr>
         </tbody>
       </table>
     </div>
@@ -572,85 +630,98 @@ footer { padding: 30px 0 60px; font: 500 12.5px/1.6 var(--mono); color: var(--mu
         <li><span>FC pending</span><span>Foreclosure pending sent for approval.</span></li>
         <li><span>Additional doc required</span><span>The RTO check needs documents or corrections from you.</span></li>
       </ul>
-      <p class="src" style="margin-top:12px">Rules: no approver or teammate names, no system names, “Foreclosure” in full, one sentence where one will do.</p>
+      <p class="src" style="margin-top:12px">Rules for the message: no approver names, no system names, “Foreclosure” in full, one sentence where one will do.</p>
+    </div>
+  </div>
+  <div class="loans">
+    <div class="loans-t"><h3>Same card, every loan type</h3><p>New Car uses the same card, rules and colours. Only the stage bar changes, to the three stages a New Car loan goes through.</p></div>
+    <div class="loans-v" aria-hidden="true">
+      <div><span class="label">Used Car</span><div class="lb"><i style="--n:4">Disbursal</i><i style="--n:4">TU</i><i style="--n:6">Payments</i><i style="--n:7">RTO</i></div></div>
+      <div><span class="label">New Car</span><div class="lb"><i style="--n:2">Open</i><i style="--n:2">Filed</i><i style="--n:3">Disbursed</i></div></div>
     </div>
   </div>
 
   <div class="sub">
     <div class="col">
-      <h3>Walk one case, twelve moments.</h3>
-      <p>Case #2093, from draft to payment released, on both cards. Use the numbers or your arrow keys.</p>
+      <h3>Walk one case, end to end.</h3>
+      <p>Case #2093, from draft to payment released, on both cards. Use the numbers or your arrow keys. At moments 2 and 3, swap the kind of approval: before filing, six kinds of approval wait and five kinds of rejection all read “Open · Open” on the old card.</p>
     </div>
     <div class="desk scrub">
       <div class="steps" role="group" aria-label="Moments of case 2093" id="steps"></div>
       <div class="mo" aria-live="polite"><span class="label" id="moN"></span><h4 id="moT"></h4><p id="moD"></p></div>
-      <div class="vs">
-        <div><span class="lab"><i style="width:8px;height:8px;border-radius:50%;background:var(--old)"></i>Old card</span><div class="ph" id="moOld"></div><div class="verdict" id="moOV"></div></div>
-        <div><span class="lab"><i style="width:8px;height:8px;border-radius:50%;background:var(--green)"></i>New card</span><div class="ph nd" id="moNew"></div><div class="verdict" id="moNV"></div></div>
+      <div class="vars" id="vars" role="group" aria-label="Kind of bypass" hidden></div>
+      <div class="vs" id="moVs">
+        <div><span class="lab"><i style="width:8px;height:8px;border-radius:50%;background:var(--old)"></i>Old card</span><div class="ph" id="moOld"></div><div class="verdict" id="moOV" aria-live="polite"></div></div>
+        <div><span class="lab"><i style="width:8px;height:8px;border-radius:50%;background:var(--green)"></i>New card</span><div class="ph nd" id="moNew"></div><div class="verdict" id="moNV" aria-live="polite"></div></div>
       </div>
       <div class="navrow"><button class="btn" type="button" id="prev">← Previous</button><button class="btn" type="button" id="next">Next →</button><span class="hint" id="oldSame"></span></div>
     </div>
   </div>
+
+  <figure class="live">
+    <img src="dash-new.jpg" width="390" height="844" alt="The Sales dashboard on a phone: Needs attention tab with filter chips, and new case cards sorted by urgency: a payment discrepancy and a Doc Checker discrepancy first, then a case ready to raise payment.">
+    <figcaption><b>On the dashboard.</b> The Sales dashboard from Journey Studio with the new card, the version handed to the developers. Customer names are demo data.</figcaption>
+  </figure>
 </section>
 
-<section aria-labelledby="h06">
-  <div class="beat"><span class="n">04</span><span class="label">The test</span></div>
+
+<section aria-labelledby="h05">
+  <div class="beat"><span class="n">05</span><span class="label">The test</span></div>
   <div class="col">
-    <h2 id="h06">Six BMs, seven situations, two cards.</h2>
-    <p>An informal test, run with a PM. Each BM saw the same seven situations on both cards, on a phone, and answered three questions: Who has this case now? What do you do next? Would you call someone or raise a ticket?</p>
+    <h2 id="h05">Six BMs, seven situations, two cards.</h2>
+    <p>Run with the PM. Each BM saw the same seven situations on both cards, on a phone, and answered three questions: Who has this case now? What do you do next? Would you call someone or raise a ticket? At the end, all six preferred the new card.</p>
   </div>
   <div class="method">
     <div><b>6 BMs</b><span>3 in their first six months, 3 with two years or more</span></div>
-    <div><b>84 answers</b><span>7 situations, each on both cards</span></div>
-    <div><b>Both orders</b><span>half saw the old card first</span></div>
-    <div><b>10–15 min</b><span>per BM, seconds counted by hand</span></div>
+    <div><b>84 readings</b><span>7 situations × 2 cards × 6 BMs, three questions each</span></div>
+    <div><b>Order</b><span>the 3 newest saw the old card first, the 3 experienced the new card first</span></div>
+    <div><b>~12 s → ~5 s</b><span>to answer, old card vs new, counted by hand</span></div>
   </div>
   <div class="res" id="res"></div>
   <figure class="panel chart">
     <div class="legend"><span><i style="background:var(--old)"></i>Old card</span><span><i style="background:var(--green)"></i>New card</span></div>
     <div id="chart"></div>
-    <figcaption>Share of answers that knew what to do next, by situation. 6 answers per bar; partly right counts as half.</figcaption>
+    <figcaption>Share of answers that named the right next step, by situation. 6 answers per bar; partly right counts as half. In four situations (both bypasses, Parallel and TU signed) the old card can't show the answer: BMs scored 0% on three and guessed right a quarter of the time on TU signed.</figcaption>
   </figure>
   <div class="finds">
-    <div class="find g"><b>A BM in their first six months, reading the new card, did twice as well as a two-year BM reading the old one.</b>86% knew what to do next on the new card, against 43% for the experienced BMs on the old card. The card now carries what used to live in experience.</div>
-    <div class="find a"><b>Parallel is still the hardest moment.</b>With a payment discrepancy and RTO running at once, the three newest BMs fixed the payment but weren't sure RTO needed nothing from them (75% overall, and they would still call). Next iteration: the RTO line says so in words.</div>
+    <div class="find g"><b>Where the old card could show the answer, the new one still won.</b>In four of the seven situations the old card can't show the answer, so its low scores (0%, 0%, 0% and 25%) were built in. In the other three (Doc Checker reviewing, Doc Checker discrepancy, RTO pendency) it went from 75%, 50% and 75% to 92%, 92% and 100%.</div>
+    <div class="find a"><b>Parallel is still the hardest moment.</b>With a payment discrepancy and RTO running at once, the three newest BMs fixed the payment but weren't sure RTO needed nothing from them (75% overall, and they would still call). One likely reason: amber means “now” on the stage bar and “your next step” on the owner line, so an amber RTO segment reads as the BM's job.</div>
   </div>
   <div class="quotes" id="quotes"></div>
-  <p class="caveat">This was informal: six BMs, situations I chose, seconds counted by hand. The three newest BMs all saw the old card first, so order and experience can't be separated. I read it as a strong direction, not a measurement.</p>
+  <p class="caveat">This was informal: six BMs, situations I chose, seconds counted by hand. On the next step, the newest BMs scored 86% on the new card against 43% for experienced BMs on the old one, but they also saw the new card second, so order and experience can't be separated yet. A rerun that balances the order within each experience group is planned. I read it as a strong direction, not a measurement.</p>
 </section>
 
-<section aria-labelledby="h07">
-  <div class="beat"><span class="n">05</span><span class="label">The impact</span></div>
+<section aria-labelledby="h06">
+  <div class="beat"><span class="n">06</span><span class="label">The impact</span></div>
   <div class="col">
-    <h2 id="h07">“Where is my case?” tickets fell from 98 to 12 a month.</h2>
-    <p>The Product Head approved the card for every loan type, on four things: the design, the UX, what the BMs answered and the ticket baseline. It is now live.</p>
+    <h2 id="h06">In the first full month, the questions fell 88%.</h2>
+    <p>The Product Head approved the card for every loan type, on three things: the design, what the BMs answered and the ticket baseline. It is now live, and how BMs raise tickets did not change.</p>
   </div>
-  <div class="hyp">
-    <div class="panel" style="display:grid;gap:12px">
-      <span class="tag2" style="justify-self:start;background:var(--green-soft);color:#14532D">Live · measured</span>
-      <div class="big"><s>98</s><span>→</span><b>12</b><span>tickets a month · −88%</span></div>
-      <p style="font-size:16.5px;line-height:1.5;color:var(--ink2)">The three themes the card answers, stuck for disbursal, case status and the missing button, counted the same way as the baseline over the first full month after launch, across every loan type.</p>
+  <div class="payoff">
+    <div class="po-n">
+      <span class="tag2">Live since 1 October</span>
+      <div class="po-big"><s>99</s><span class="po-ar" aria-hidden="true">→</span><b>12</b></div>
+      <p>“Where is my case?” tickets a month: the Jul–Aug average, then October, the first full month after the card went live on 1 October. That is <b>−88%</b>, and November is lower again: 2 so far.</p>
     </div>
     <ul class="measure">
-      <li>Baseline: 197 tickets in Jul–Aug 2026, 98.5 a month.</li>
-      <li>Whole months only, because volume rises 61% in the last six days of a month.</li>
-      <li>It matches the test: “would call or raise a ticket” fell from 57% to 10%.</li>
+      <li>Baseline: 197 tickets in Jul–Aug 2026, 98.5 a month, across the three themes the card answers. A usual month brings 100–150.</li>
+      <li>It matches the test: “would call or raise a ticket” fell from 57% to 10%, which predicts about 17 a month.</li>
+      <li>Counted the same way, across every loan type. The ticket form and how BMs reach it did not change, so the drop isn't a channel shift.</li>
       <li>Other fixes can ship in the same months, so I count only the three themes the card targets.</li>
     </ul>
   </div>
   <div class="reflect">
-    <div><h3>What I learned</h3><ul><li>Read the tickets before the screens. BMs had written the brief 197 times.</li><li>Pick the right denominator. 197 tickets were 7.9% of everything, and 74% of the tickets about case visibility.</li><li>Design for the newest BM. The experienced ones did better too.</li></ul></div>
-    <div><h3>What's next</h3><ul><li>Keep counting the three themes, and watch the re-raise rate, 14.9% before launch.</li><li>Fix the Parallel moment with an RTO line that says when nothing is needed.</li><li>Feed the in-app ticket form the card's own state, so nobody raises a ticket the card already answers.</li></ul></div>
+    <div><h3>What I learned</h3><ul><li>A constraint can teach you something. The fixed-message rule cost 8 moments and won 4; I kept the four, and costing the eight is what got us new statuses.</li><li>Read the tickets before the screens. BMs had already written the brief.</li><li>Pick test situations that can fail. In four of mine the old card couldn't show the answer at all, which flatters the headline; the three where it could are the honest result.</li></ul></div>
+    <div><h3>What's next</h3><ul><li>Keep counting the three themes month by month, and add November's final count when it closes.</li><li>Fix the Parallel moment with an RTO line that says when nothing is needed from the BM.</li><li>Feed the in-app ticket form the card's own state, so nobody raises a ticket the card already answers.</li></ul></div>
   </div>
   <div class="next">
-    <a href="/case-study/journey-studio"><span class="label">Next project</span><b>Journey Studio</b><span>The studio these cards were prototyped in.</span></a>
-    <a href="/case-study/illustration-studio"><span class="label">Also</span><b>Illustration Studio</b><span>State illustrations, self-serve.</span></a>
+    <a href="/case-study/rupyy-design-system"><span class="label">Next case study</span><b>The design kitchen</b><span>How I built the tools this card was designed in: Design Kit, Journey Studio and Illustration Studio.</span></a>
   </div>
 </section>
 </div>
 </main>
-<footer><div class="wrap">Sales case card · baseline tickets 2 Jul – 31 Aug 2026 · as of 25 Nov 2026. Customer and staff names on cards are demo data; BMs are anonymised.</div></footer>
-<script>window.__D={"sit": [{"g": "Your step", "l": "Draft in progress", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "g", "h": "Your step", "p": "Draft in progress. Finish the case details and file it.", "s": [{"h": "Disbursal", "r": [{"t": "Draft in progress", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", false], ["Take Action", false]]}}, {"g": "Waiting", "l": "Age bypass sent for approval", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Age bypass sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "amber"}, {"t": "Age bypass sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"g": "Waiting", "l": "Dedupe bypass sent for approval", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Dedupe bypass sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "amber"}, {"t": "Dedupe bypass sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"g": "Waiting", "l": "Reg No bypass sent for approval", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Reg No bypass sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "amber"}, {"t": "Reg No bypass sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"g": "Waiting", "l": "Ref ID bypass sent for approval", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Ref ID bypass sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "amber"}, {"t": "Ref ID bypass sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"g": "Waiting", "l": "Link-loan bypass sent for approval", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Link-loan bypass sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "amber"}, {"t": "Link-loan bypass sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"g": "Waiting", "l": "Deferrals sent for approval", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Deferrals sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Deferrals sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"g": "Rejected", "l": "Age bypass rejected", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Remark: “Applicant age is outside the policy range. Verify the DOB on the KYC document.”", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "amber"}, {"t": "Age bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}, {"g": "Rejected", "l": "Dedupe bypass rejected", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Dedupe bypass not approved. Check the details and raise it again.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "amber"}, {"t": "Dedupe bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}, {"g": "Rejected", "l": "Reg No bypass rejected", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Reg No bypass not approved. Check the details and raise it again.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "amber"}, {"t": "Reg No bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}, {"g": "Rejected", "l": "Ref ID bypass rejected", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Ref ID bypass not approved. Check the details and raise it again.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "amber"}, {"t": "Ref ID bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}, {"g": "Rejected", "l": "Link-loan bypass rejected", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Link-loan bypass not approved. Check the details and raise it again.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "amber"}, {"t": "Link-loan bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}], "mom": [{"t": "Draft in progress", "d": "The BM is still filling the case.", "o": {"pill": "Open", "pt": "b", "sub": "Open", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "g", "h": "Your step", "p": "Draft in progress. Finish the case details and file it.", "s": [{"h": "Disbursal", "r": [{"t": "Draft in progress", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", false], ["Take Action", false]]}}, {"t": "Dedupe bypass sent for approval", "d": "The PAN matched an existing loan, so the BM asked for a bypass. Nothing to do but wait.", "o": {"pill": "Open", "pt": "b", "sub": "Open", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Dedupe bypass sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "amber"}, {"t": "Dedupe bypass sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"t": "Bypass rejected", "d": "The approver said no. The BM has to fix the details and ask again.", "o": {"pill": "Open", "pt": "b", "sub": "Open", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Dedupe bypass not approved. Check the details and raise it again.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "amber"}, {"t": "Dedupe bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}, {"t": "Filed, in the Doc Checker queue", "d": "The case is filed and waiting for a Doc Checker.", "o": {"pill": "Filed", "pt": "b", "sub": "Open", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "In progress", "p": "Case filed. Doc Checker review pending.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "In the Doc Checker queue", "s": "amber"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"t": "Doc Checker discrepancy", "d": "Two fields were flagged. The BM fixes them and resubmits.", "o": {"pill": "Filed", "pt": "b", "sub": "Discrepancy", "st": "a", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Doc Checker discrepancy · 2 fields", "p": "Correct Name, Model and resubmit.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Discrepancy · 2 fields", "s": "red"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix discrepancy", false], ["Take Action", false]]}}, {"t": "Resubmitted", "d": "Back with the Doc Checker for a re-check.", "o": {"pill": "Filed", "pt": "b", "sub": "Doc checker pending", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Back with Doc Checker for re-check", "p": "Resubmitted. Re-verification pending on LB Pro.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Resubmitted · re-verification pending", "s": "amber"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"t": "Disbursed, RTO check running", "d": "The loan is out. RTO checks the RC while the BM adds seller details.", "o": {"pill": "Disbursed", "pt": "g", "sub": "RTO Check Pending", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "b", "h": "In progress", "p": "RTO check and RC Done By in progress.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Add seller details now", "s": "amber"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Original pendency closed", "s": "todo"}, {"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check in progress", "s": "amber"}, {"t": "RTO check complete", "s": "todo"}, {"t": "Services selected", "s": "todo"}, {"t": "Originals collected", "s": "todo"}, {"t": "RC transfer", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Add seller details", false], ["Take Action", false]]}}, {"t": "RTO pendency raised", "d": "The RTO Coordinator needs documents from the BM.", "o": {"pill": "Disbursed", "pt": "g", "sub": "Additional doc required", "st": "a", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "r", "h": "Pendency raised", "p": "The RTO check needs documents or corrections from you.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Seller details added", "s": "done"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Original pendency closed", "s": "todo"}, {"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "Additional doc required", "s": "red"}, {"t": "RTO check complete", "s": "todo"}, {"t": "Services selected", "s": "todo"}, {"t": "Originals collected", "s": "todo"}, {"t": "RC transfer", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resolve pendency", false], ["Take Action", false]]}}, {"t": "TU signed", "d": "Buyer, seller and dealer have signed. The BM can raise the payment now.", "o": {"pill": "Disbursed", "pt": "g", "sub": "Original Pending", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "g", "h": "TU signing complete", "p": "Buyer, seller and dealer have e-signed the TU and affidavits. Next: raise payment.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Seller details added", "s": "done"}, {"t": "TU created", "s": "done"}, {"t": "TU and affidavit e-signed", "s": "done"}]}, {"h": "Payments · Tranche 1 of 2", "r": [{"t": "Close the pendency or request a deferral", "s": "amber"}, {"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "done"}, {"t": "RTO check complete", "s": "done"}, {"t": "Services selected", "s": "done"}, {"t": "Original documents pending", "s": "amber"}, {"t": "RC transfer", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Raise payment", false], ["Take Action", false]]}}, {"t": "Payment flagged, RTO running", "d": "Payment Box flagged the amount while RTO waits on PDD. Two teams, one card.", "o": {"pill": "Disbursed", "pt": "g", "sub": "PDD Pending", "st": "b", "x": "2/45 Days Left"}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "r", "h": "Payment discrepancy", "p": "Net amount (₹5,00,000) doesn’t match the DO (₹5,20,000). Fix the amount.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Seller details added", "s": "done"}, {"t": "TU created", "s": "done"}, {"t": "TU and affidavit e-signed", "s": "done"}]}, {"h": "Payments · Tranche 1 of 2", "r": [{"t": "Original pendency closed", "s": "done"}, {"t": "Payment raised", "s": "done"}, {"t": "Maker discrepancy · fix the amount", "s": "red"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "done"}, {"t": "RTO check complete", "s": "done"}, {"t": "Services selected", "s": "done"}, {"t": "Originals collected", "s": "done"}, {"t": "RC transfer", "s": "done"}, {"t": "PDD pending with RTO", "s": "amber"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix discrepancy", false], ["Take Action", false]]}}, {"t": "Payout at the bank", "d": "The fix went through. The bank is paying out.", "o": {"pill": "Disbursed", "pt": "g", "sub": "PDD Pending", "st": "b", "x": "9/45 Days Left"}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "b", "h": "In progress", "p": "Payout in progress at the bank.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Seller details added", "s": "done"}, {"t": "TU created", "s": "done"}, {"t": "TU and affidavit e-signed", "s": "done"}]}, {"h": "Payments · Tranche 1 of 2", "r": [{"t": "Original pendency closed", "s": "done"}, {"t": "Payment raised", "s": "done"}, {"t": "Maker review", "s": "done"}, {"t": "Checker review", "s": "done"}, {"t": "Payout in progress at the bank", "s": "amber"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "done"}, {"t": "RTO check complete", "s": "done"}, {"t": "Services selected", "s": "done"}, {"t": "Originals collected", "s": "done"}, {"t": "RC transfer", "s": "done"}, {"t": "PDD pending with RTO", "s": "amber"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"t": "Payment released", "d": "Payment released and PDD updated.", "o": {"pill": "Disbursed", "pt": "g", "sub": "PDD Updated", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "n", "h": "Payment released", "p": "Payment released.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Seller details added", "s": "done"}, {"t": "TU created", "s": "done"}, {"t": "TU and affidavit e-signed", "s": "done"}]}, {"h": "Payments · Tranche 2 of 2", "r": [{"t": "Original pendency closed", "s": "done"}, {"t": "Payment raised", "s": "done"}, {"t": "Maker review", "s": "done"}, {"t": "Checker review", "s": "done"}, {"t": "Bank payout", "s": "done"}, {"t": "Payment complete", "s": "done"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "done"}, {"t": "RTO check complete", "s": "done"}, {"t": "Services selected", "s": "done"}, {"t": "Originals collected", "s": "done"}, {"t": "RC transfer", "s": "done"}, {"t": "PDD submitted", "s": "done"}, {"t": "PDD verified by RTO HQ", "s": "done"}]}], "b": [["Resume", true], ["Take Action", false]]}}], "hero": {"o": {"pill": "Open", "pt": "b", "sub": "Open", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Dedupe bypass not approved. Check the details and raise it again.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "amber"}, {"t": "Dedupe bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}, "s5": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "g", "h": "TU signing complete", "p": "Buyer, seller and dealer have e-signed the TU and affidavits. Next: raise payment.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Seller details added", "s": "done"}, {"t": "TU created", "s": "done"}, {"t": "TU and affidavit e-signed", "s": "done"}]}, {"h": "Payments · Tranche 1 of 2", "r": [{"t": "Close the pendency or request a deferral", "s": "amber"}, {"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "done"}, {"t": "RTO check complete", "s": "done"}, {"t": "Services selected", "s": "done"}, {"t": "Original documents pending", "s": "amber"}, {"t": "RC transfer", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Raise payment", false], ["Take Action", false]]}};</script>
+<footer><div class="wrap">Sales case card · baseline tickets 2 Jul – 31 Aug 2026 · October tickets counted the same way · as of 29 Nov 2026. Customer and staff names and approver remarks on cards are demo data; BMs are anonymised. The dashboard image is rendered from Journey Studio.</div></footer>
+<script>window.__D={"sit": [{"g": "Your step", "l": "Draft in progress", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "a", "h": "Your step", "p": "Draft in progress. Finish the case details and file it.", "s": [{"h": "Disbursal", "r": [{"t": "Draft in progress", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", false], ["Take Action", false]]}}, {"g": "Waiting", "l": "Age bypass sent for approval", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Age bypass sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Age bypass sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"g": "Waiting", "l": "Dedupe bypass sent for approval", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Dedupe bypass sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Dedupe bypass sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"g": "Waiting", "l": "Reg No bypass sent for approval", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Reg No bypass sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Reg No bypass sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"g": "Waiting", "l": "Ref ID bypass sent for approval", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Ref ID bypass sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Ref ID bypass sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"g": "Waiting", "l": "Link-loan bypass sent for approval", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Link-loan bypass sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Link-loan bypass sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"g": "Waiting", "l": "Deferrals sent for approval", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Deferrals sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Deferrals sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"g": "Rejected", "l": "Age bypass rejected", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Remark: “Applicant age is outside the policy range. Verify the DOB on the KYC document.”", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Age bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}, {"g": "Rejected", "l": "Dedupe bypass rejected", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Remark: “PAN matches an active loan. Attach the closure letter for the old loan.”", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Dedupe bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}, {"g": "Rejected", "l": "Reg No bypass rejected", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Remark: “Reg No doesn’t match the RC. Upload a clear copy of the RC.”", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Reg No bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}, {"g": "Rejected", "l": "Ref ID bypass rejected", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Remark: “This Ref ID belongs to another dealer. Use this dealer’s ID.”", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Ref ID bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}, {"g": "Rejected", "l": "Link-loan bypass rejected", "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Remark: “The linked loan has overdue EMIs. Clear the dues, then raise it again.”", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Link-loan bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}], "mom": [{"t": "Draft in progress", "d": "The BM is still filling the case.", "o": {"pill": "Open", "pt": "b", "sub": "Open", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "a", "h": "Your step", "p": "Draft in progress. Finish the case details and file it.", "s": [{"h": "Disbursal", "r": [{"t": "Draft in progress", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", false], ["Take Action", false]]}}, {"t": "Bypass sent for approval", "d": "A check failed, so the BM asked approvers for a bypass. Nothing to do but wait.", "o": {"pill": "Open", "pt": "b", "sub": "Open", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "Pending approval", "p": "Dedupe bypass sent for approval.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Dedupe bypass sent for approval", "s": "amber"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"t": "Bypass rejected", "d": "The approver said no. The BM has to fix the details and ask again.", "o": {"pill": "Open", "pt": "b", "sub": "Open", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Remark: “PAN matches an active loan. Attach the closure letter for the old loan.”", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Dedupe bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}, {"t": "Filed, with Doc Checker", "d": "The case is filed and waiting for a Doc Checker.", "o": {"pill": "Filed", "pt": "b", "sub": "Open", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "In progress", "p": "Case filed. Doc Checker review pending.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "In the Doc Checker queue", "s": "amber"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"t": "Doc Checker discrepancy", "d": "Two fields were flagged. The BM fixes them and resubmits.", "o": {"pill": "Filed", "pt": "b", "sub": "Discrepancy", "st": "a", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Doc Checker discrepancy · 2 fields", "p": "Correct Name, Model and resubmit.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Discrepancy · 2 fields", "s": "red"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix discrepancy", false], ["Take Action", false]]}}, {"t": "Resubmitted", "d": "Back with the Doc Checker for a re-check.", "o": {"pill": "Filed", "pt": "b", "sub": "Doc checker pending", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "b", "h": "In progress", "p": "Resubmitted. Back with Doc Checker for a re-check.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Resubmitted · back with Doc Checker", "s": "amber"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"t": "Disbursed, RTO check running", "d": "The loan is out. RTO checks the RC while the BM adds seller details.", "o": {"pill": "Disbursed", "pt": "g", "sub": "RTO Check Pending", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "b", "h": "In progress", "p": "RTO check and RC Done By in progress.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Add seller details now", "s": "amber"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Original pendency closed", "s": "todo"}, {"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check in progress", "s": "amber"}, {"t": "RTO check complete", "s": "todo"}, {"t": "Services selected", "s": "todo"}, {"t": "Originals collected", "s": "todo"}, {"t": "RC transfer", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Add seller details", false], ["Take Action", false]]}}, {"t": "RTO pendency raised", "d": "The RTO Coordinator needs documents from the BM.", "o": {"pill": "Disbursed", "pt": "g", "sub": "Additional doc required", "st": "a", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "r", "h": "Pendency raised", "p": "The RTO check needs documents or corrections from you.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Seller details added", "s": "done"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Original pendency closed", "s": "todo"}, {"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "Additional doc required", "s": "red"}, {"t": "RTO check complete", "s": "todo"}, {"t": "Services selected", "s": "todo"}, {"t": "Originals collected", "s": "todo"}, {"t": "RC transfer", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resolve pendency", false], ["Take Action", false]]}}, {"t": "TU signed", "d": "Buyer, seller and dealer have signed. The BM can raise the payment now.", "o": {"pill": "Disbursed", "pt": "g", "sub": "Original Pending", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "a", "h": "TU signing complete", "p": "Buyer, seller and dealer have e-signed the TU and affidavits. Next: raise payment.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Seller details added", "s": "done"}, {"t": "TU created", "s": "done"}, {"t": "TU and affidavit e-signed", "s": "done"}]}, {"h": "Payments · Tranche 1 of 2", "r": [{"t": "Raise payment", "s": "amber"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "done"}, {"t": "RTO check complete", "s": "done"}, {"t": "Services selected", "s": "done"}, {"t": "Original documents pending · Needs you", "s": "amber"}, {"t": "RC transfer", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Raise payment", false], ["Take Action", false]]}}, {"t": "Payment flagged, RTO running", "d": "Payment Box flagged the amount while RTO waits on PDD. Two teams, one card.", "o": {"pill": "Disbursed", "pt": "g", "sub": "PDD Pending", "st": "b", "x": "12/45 Days Left"}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "r", "h": "Payment discrepancy", "p": "Net amount (₹5,00,000) doesn’t match the DO (₹5,20,000). Fix the amount.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Seller details added", "s": "done"}, {"t": "TU created", "s": "done"}, {"t": "TU and affidavit e-signed", "s": "done"}]}, {"h": "Payments · Tranche 1 of 2", "r": [{"t": "Original pendency closed", "s": "done"}, {"t": "Payment raised", "s": "done"}, {"t": "Maker discrepancy · fix the amount", "s": "red"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "done"}, {"t": "RTO check complete", "s": "done"}, {"t": "Services selected", "s": "done"}, {"t": "Originals collected", "s": "done"}, {"t": "RC transfer", "s": "done"}, {"t": "PDD pending with RTO", "s": "amber"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix discrepancy", false], ["Take Action", false]]}}, {"t": "Payout at the bank", "d": "The fix went through. The bank is paying out.", "o": {"pill": "Disbursed", "pt": "g", "sub": "PDD Pending", "st": "b", "x": "9/45 Days Left"}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "b", "h": "In progress", "p": "Payout in progress at the bank. PDD due in 9 days.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Seller details added", "s": "done"}, {"t": "TU created", "s": "done"}, {"t": "TU and affidavit e-signed", "s": "done"}]}, {"h": "Payments · Tranche 1 of 2", "r": [{"t": "Original pendency closed", "s": "done"}, {"t": "Payment raised", "s": "done"}, {"t": "Maker review", "s": "done"}, {"t": "Checker review", "s": "done"}, {"t": "Payout in progress at the bank", "s": "amber"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "done"}, {"t": "RTO check complete", "s": "done"}, {"t": "Services selected", "s": "done"}, {"t": "Originals collected", "s": "done"}, {"t": "RC transfer", "s": "done"}, {"t": "PDD pending with RTO", "s": "amber"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Resume", true], ["Take Action", false]]}}, {"t": "Payment released", "d": "Payment released and PDD updated.", "o": {"pill": "Disbursed", "pt": "g", "sub": "PDD Updated", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "g", "h": "Payment released", "p": "Payment released.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Seller details added", "s": "done"}, {"t": "TU created", "s": "done"}, {"t": "TU and affidavit e-signed", "s": "done"}]}, {"h": "Payments · Tranche 2 of 2", "r": [{"t": "Original pendency closed", "s": "done"}, {"t": "Payment raised", "s": "done"}, {"t": "Maker review", "s": "done"}, {"t": "Checker review", "s": "done"}, {"t": "Bank payout", "s": "done"}, {"t": "Payment complete", "s": "done"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "done"}, {"t": "RTO check complete", "s": "done"}, {"t": "Services selected", "s": "done"}, {"t": "Originals collected", "s": "done"}, {"t": "RC transfer", "s": "done"}, {"t": "PDD submitted", "s": "done"}, {"t": "PDD verified by RTO HQ", "s": "done"}]}], "b": [["Resume", true], ["Take Action", false]]}}], "hero": {"o": {"pill": "Open", "pt": "b", "sub": "Open", "st": "b", "x": null}, "c": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Not assigned", "t": "r", "h": "Approval rejected", "p": "Remark: “PAN matches an active loan. Attach the closure letter for the old loan.”", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Dedupe bypass rejected · re-raise it", "s": "red"}, {"t": "Case filed", "s": "todo"}, {"t": "Doc Checker review", "s": "todo"}, {"t": "Loan disbursed", "s": "todo"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "todo"}, {"t": "Seller details added", "s": "todo"}, {"t": "TU created", "s": "todo"}, {"t": "TU and affidavit e-signed", "s": "todo"}]}, {"h": "Payments", "r": [{"t": "Payment raised", "s": "todo"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "todo"}, {"t": "RTO check complete", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Fix details", false], ["Take Action", false]]}}, "s5": {"n": "Rajat Jain", "m": "Used Car Loan · #2093", "rl": "RTO Coordinator", "rn": "Neha K.", "t": "a", "h": "TU signing complete", "p": "Buyer, seller and dealer have e-signed the TU and affidavits. Next: raise payment.", "s": [{"h": "Disbursal", "r": [{"t": "Case details complete", "s": "done"}, {"t": "Case filed", "s": "done"}, {"t": "Doc Checker review", "s": "done"}, {"t": "Loan disbursed", "s": "done"}]}, {"h": "TU", "r": [{"t": "Valuation complete", "s": "done"}, {"t": "Seller details added", "s": "done"}, {"t": "TU created", "s": "done"}, {"t": "TU and affidavit e-signed", "s": "done"}]}, {"h": "Payments · Tranche 1 of 2", "r": [{"t": "Raise payment", "s": "amber"}, {"t": "Maker review", "s": "todo"}, {"t": "Checker review", "s": "todo"}, {"t": "Bank payout", "s": "todo"}, {"t": "Payment complete", "s": "todo"}]}, {"h": "RTO", "r": [{"t": "RTO check", "s": "done"}, {"t": "RTO check complete", "s": "done"}, {"t": "Services selected", "s": "done"}, {"t": "Original documents pending · Needs you", "s": "amber"}, {"t": "RC transfer", "s": "todo"}, {"t": "PDD submitted", "s": "todo"}, {"t": "PDD verified by RTO HQ", "s": "todo"}]}], "b": [["Raise payment", false], ["Take Action", false]]}};</script>
 <script>(function () {
 var D = window.__D;
 function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -709,10 +780,9 @@ $('heroNew').innerHTML = nc(D.hero.c);
 
 /* ---------- 01 pins ---------- */
 var PINS = [
-  { x: 74, y: 35.2, t: 'Status and sub-status, in the system’s words', d: '“Open · Open” covers a draft, six kinds of wait and five kinds of rejection. The card can’t tell them apart.' },
-  { x: 26.5, y: 45.6, t: 'The same two buttons on every card', d: 'Resume and Take Action show whether or not there is anything to do, so a BM taps Resume on a case that is waiting on someone else.' },
-  { x: 57.5, y: 19.6, t: 'Filters that count the wrong things', d: 'PDD Overdue isn’t a status anywhere in the system. None of the three tiles answers “which cases need me?”' },
-  { x: 66.5, y: 58.6, t: 'The one line that talks in time', d: '“2/45 Days Left” tells the BM how long they have. Worth keeping.', good: true },
+  { x: 74, y: 35.2, t: 'Status and sub-status, in the system’s words', d: '“Filed · Open” says the case is filed. Not who has it, or what comes next.' },
+  { x: 24, y: 19.6, t: 'Filters that count the wrong things', d: 'PDD Overdue isn’t a status anywhere in the system (PDD: post-disbursal documents, like the new RC). None of the three tiles answers “which cases need me?”' },
+  { x: 66.5, y: 58.6, t: 'The one line that talks in time', d: '“2/45 Days Left” tells the BM how long they have. The new card keeps it, in its sentence: “PDD due in 9 days.”', good: true },
   { x: 67.5, y: 74.2, t: 'A tag, with no cause', d: '“Discrepancy” doesn’t say which fields, who raised it, or where to fix them.' }
 ];
 var shot = $('shot'), notes = $('notes');
@@ -722,7 +792,10 @@ PINS.forEach(function (p, i) {
   b.addEventListener('click', function () { pick(i); }); shot.appendChild(b);
   var li = document.createElement('li'); if (p.good) li.className = 'good';
   li.innerHTML = '<i>' + (i + 1) + '</i><div><b>' + esc(p.t) + '</b>' + esc(p.d) + '</div>';
-  li.addEventListener('click', function () { pick(i); }); notes.appendChild(li);
+  li.tabIndex = 0; li.setAttribute('role', 'button');
+  li.addEventListener('click', function () { pick(i); });
+  li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } });
+  notes.appendChild(li);
 });
 function pick(i) {
   shot.querySelectorAll('.pin').forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
@@ -732,42 +805,19 @@ pick(0);
 
 /* ---------- 01 ticket bars ---------- */
 var BARS = [
-  { n: 118, t: 'Case stuck for disbursal', m: 'median 2 messages · 2,174 case-hours', d: '96 came through the app’s own “Case Stuck for Disbursal” form, which records the loan ID and not the cause. The card just said “Under Disbursement”.' },
-  { n: 63, t: 'Case status, and why it hasn’t disbursed', m: 'median 4 messages · 1,723 case-hours', d: 'Was it paid out? Where is it? Why was it cancelled? What does this discrepancy mean?' },
+  { n: 118, t: 'Case stuck for disbursal', m: 'median 2 messages · 2,174 hours open in total', d: '96 came through the app’s own “Case Stuck for Disbursal” form, which records the loan ID and not the cause. The card just said “Under Disbursement”. I counted them because the form exists to ask where a stuck case is.' },
+  { n: 63, t: 'Case status, and why it hasn’t disbursed', m: 'median 4 messages · 1,723 hours open in total', d: 'Was it paid out? Where is it? Why was it cancelled? What does this discrepancy mean?' },
   { n: 16, t: 'Where did the button go?', m: 'from “Case not visible”, 84 tickets', d: 'Raise payment, the TU link, the RC upload: the action wasn’t open yet, and nothing said so.' }
 ];
 var bh = BARS.map(function (b) {
-  return '<div class="bar"><div class="t"><span style="font:inherit;color:inherit">' + esc(b.t) + '</span><span class="num">' + b.n + ' tickets</span></div><div class="track"><div class="fill" style="width:' + (b.n / 197 * 100).toFixed(1) + '%"></div></div><small>' + esc(b.d) + ' <span class="src">' + esc(b.m) + '</span></small></div>';
+  return '<div class="bar"><div class="t"><span style="font:inherit;color:inherit">' + esc(b.t) + '</span><span class="num">' + b.n + ' tickets</span></div><div class="track"><div class="fill" style="width:' + (b.n / 265 * 100).toFixed(1) + '%"></div></div><small>' + esc(b.d) + ' <span class="src">' + esc(b.m) + '</span></small></div>';
 }).join('');
-bh += '<div class="bar sum"><div class="t"><span style="font:inherit;color:inherit">Answered by the new card</span><span class="num" style="color:var(--green)">197 of 265 · 74%</span></div><div class="track"><div class="fill" style="width:74.3%"></div></div><small>Of all 265 tickets about case visibility, 197 ask something the new card shows on its face: about 98 a month, across every loan type. On New Car it is about one in four of all tickets.</small></div>';
+bh += '<div class="bar sum"><div class="t"><span style="font:inherit;color:inherit">Answered by the new card</span><span class="num" style="color:var(--green)">197 of 265 · 74%</span></div><div class="track"><div class="fill" style="width:74.3%"></div></div><small>Of all 265 tickets about case visibility, 197 ask something the new card shows on its face: about 99 a month, across every loan type.</small></div>';
 $('bars').innerHTML = bh;
-
-/* ---------- 02 twelve situations ---------- */
-var chips = $('chips'), groups = [['Waiting', 'w'], ['Rejected', 'r']];
-var cur = 0, prevNew = null;
-chips.innerHTML = groups.map(function (g) {
-  return '<div class="row"><span>' + g[0] + '</span>' + D.sit.map(function (s, i) {
-    return s.g === g[0] ? '<button type="button" class="chip ' + g[1] + '" data-i="' + i + '" aria-pressed="false">' + esc(s.l) + '</button>' : '';
-  }).join('') + '</div>';
-}).join('');
-$('sitOld').innerHTML = oc({ pill: 'Open', pt: 'b', sub: 'Open', st: 'b' });
-function showSit(i) {
-  var s = D.sit[i];
-  chips.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-i') === i)); });
-  $('sitNew').innerHTML = nc(s.c);
-  var first = prevNew === null;
-  $('oldChanged').textContent = first ? 'Open · Open' : 'Changed: nothing';
-  $('oldChanged').className = 'changed' + (first ? '' : ' same');
-  $('newChanged').textContent = first ? s.c.h : 'Now: ' + s.c.h;
-  if (!first) { flash($('sitNew')); }
-  prevNew = i;
-}
-chips.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) showSit(+b.getAttribute('data-i')); });
-showSit(0);
 
 /* ---------- 03 anatomy ---------- */
 var anat = $('anat');
-anat.innerHTML = nc(D.mom[9].c);
+anat.innerHTML = nc(D.mom[8].c);
 function placeCal() {
   anat.querySelectorAll('.cal').forEach(function (c) { c.remove(); });
   var pr = anat.getBoundingClientRect();
@@ -802,6 +852,26 @@ var V = [
   ['ok', 'PDD Updated.', 'ok', 'Payment released. Every stage green.']
 ];
 var steps = $('steps'), mi = 0, seen = {};
+/* moments 2 and 3 carry every bypass from the old 'twelve ways' set */
+var VARS = { 1: { g: 'Waiting', lab: 'Six kinds of approval wait', cut: / sent for approval$/, def: 'Dedupe bypass sent for approval' },
+             2: { g: 'Rejected', lab: 'Five kinds of rejection', cut: / rejected$/, def: 'Dedupe bypass rejected' } };
+var vars = $('vars');
+function showVars(i) {
+  var v = VARS[i];
+  if (!v) { vars.hidden = true; vars.innerHTML = ''; return; }
+  vars.hidden = false;
+  vars.innerHTML = '<span>' + v.lab + '</span>' + D.sit.map(function (s, k) {
+    if (s.g !== v.g) return '';
+    return '<button type="button" class="chip ' + (v.g === 'Rejected' ? 'r' : 'w') + '" data-k="' + k + '" aria-pressed="' + (s.l === v.def) + '">' + esc(s.l.replace(v.cut, '')) + '</button>';
+  }).join('') + '<span class="same" id="varSame"></span>';
+}
+vars.addEventListener('click', function (e) {
+  var b = e.target.closest('.chip'); if (!b) return;
+  var s = D.sit[+b.getAttribute('data-k')];
+  vars.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+  $('moNew').innerHTML = nc(s.c); flash($('moNew'));
+  $('varSame').textContent = 'Old card: still Open · Open';
+});
 steps.innerHTML = D.mom.map(function (m, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === 0) + '" aria-label="Moment ' + (i + 1) + ': ' + esc(m.t) + '">' + (i + 1) + '</button>'; }).join('');
 function sameOld(a, b) { return a.pill === b.pill && a.sub === b.sub; }
 function showMo(i, anim) {
@@ -811,6 +881,7 @@ function showMo(i, anim) {
   $('moN').textContent = 'Moment ' + (mi + 1) + ' of ' + D.mom.length;
   $('moT').textContent = m.t; $('moD').textContent = m.d;
   $('moOld').innerHTML = oc(m.o); $('moNew').innerHTML = nc(m.c);
+  showVars(mi);
   var v = V[mi];
   $('moOV').className = 'verdict ' + v[0]; $('moOV').textContent = v[1];
   $('moNV').className = 'verdict ' + v[2]; $('moNV').textContent = v[3];
@@ -825,28 +896,25 @@ steps.addEventListener('keydown', function (e) {
 });
 $('prev').addEventListener('click', function () { showMo(mi - 1, true); });
 $('next').addEventListener('click', function () { showMo(mi + 1, true); });
-showMo(0, false);
+showMo(2, false);
 
 /* ---------- 06 results ---------- */
 var R = [
-  ['Knew what to do next', '32%', '93%', 'Q2, partly right counts as half'],
   ['Knew who has the case', '43%', '94%', 'Q1'],
-  ['Seconds to answer', '12.4', '4.8', 'average, counted by hand'],
-  ['Would call or raise a ticket', '57%', '10%', 'the link to the ticket bet'],
-  ['Both answers fully right', '3 of 42', '34 of 42', '7% → 81%'],
-  ['Preferred the new card', '', '6 of 6', 'asked at the end of each session']
+  ['Named the right next step', '32%', '93%', 'Q2'],
+  ['Would call or raise a ticket', '57%', '10%', 'Q3: the behaviour behind the tickets']
 ];
 $('res').innerHTML = R.map(function (r) {
   return '<div class="rt"><span class="k">' + esc(r[0]) + '</span><div class="ab">' + (r[1] ? '<s>' + esc(r[1]) + '</s><em>→</em>' : '') + '<b>' + esc(r[2]) + '</b></div><small>' + esc(r[3]) + '</small></div>';
 }).join('');
 
 var S = [
-  ['Bypass waiting', 0, 1], ['Bypass rejected', 0, 1], ['Doc Checker reviewing', .75, .92], ['Doc Checker discrepancy', .5, .92],
+  ['Bypass waiting', 0, 1], ['Bypass rejected', 0, 1], ['Filed, with Doc Checker', .75, .92], ['Doc Checker discrepancy', .5, .92],
   ['RTO pendency', .75, 1], ['Parallel: payment flagged', 0, .75], ['TU signed', .25, .92]
 ];
 (function chart() {
   var W = 760, L = 200, RW = W - L - 60, rh = 46, top = 30, H = top + S.length * rh + 6;
-  var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Knew what to do next, by situation. ' + S.map(function (s) { return s[0] + ': old ' + Math.round(s[1] * 100) + '%, new ' + Math.round(s[2] * 100) + '%'; }).join('; ') + '">';
+  var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Named the right next step, by situation. ' + S.map(function (s) { return s[0] + ': old ' + Math.round(s[1] * 100) + '%, new ' + Math.round(s[2] * 100) + '%'; }).join('; ') + '">';
   [0, .25, .5, .75, 1].forEach(function (t) {
     var x = L + t * RW;
     g += '<line x1="' + x + '" x2="' + x + '" y1="' + (top - 6) + '" y2="' + (H - 4) + '" stroke="#E4E6E1" stroke-width="1"/>';
@@ -861,26 +929,33 @@ var S = [
     g += '<rect x="' + L + '" y="' + (y + 22) + '" width="' + wn + '" height="14" rx="3" fill="#00845A"/>';
     g += '<text x="' + (L + wn + 6) + '" y="' + (y + 33.5) + '" font-size="12" fill="#15171C" font-weight="700">' + Math.round(s[2] * 100) + '%</text>';
   });
-  $('chart').innerHTML = g + '</svg>';
+  $('chart').innerHTML = g + '</svg><div class="rows">' + S.map(function (s) { return '<div>' + esc(s[0]) + '<span>' + Math.round(s[1] * 100) + '% → <b>' + Math.round(s[2] * 100) + '%</b></span><i style="--nw:' + Math.round(s[2] * 100) + '%"></i></div>'; }).join('') + '</div>';
 })();
 
 var Q = [
   ['Open Open dikha raha hai… reject hua kya? Pata nahi, RM ko call karke puchna padega.', 'It says Open, Open… was it rejected? No idea. I’ll have to call the RM and ask.', 'BM5', 'Bypass rejected', 'Old'],
   ['PDD pending hai bas, payment toh ho gaya hoga. Sab theek hai.', 'Just PDD pending, so the payment must be done. All fine. (It wasn’t: Payment Box had flagged it.)', 'BM2', 'Parallel', 'Old'],
-  ['Filed hai but kiske paas hai nahi pata. Main WhatsApp pe puch leta hoon usually.', 'It’s filed, but I don’t know who has it. I usually ask on WhatsApp.', 'BM3', 'Doc Checker reviewing', 'Old'],
   ['Approval mein hai, mujhe kuch nahi karna. Clear likha hai sir.', 'It’s in approval, nothing for me to do. It says so clearly.', 'BM4', 'Bypass waiting', 'New'],
-  ['TU sign ho gaya toh payment raise karo, button bhi wahi hai. Easy.', 'TU is signed, so raise the payment, and the button says exactly that. Easy.', 'BM6', 'TU signed', 'New'],
-  ['Payment wala fix karna hai samjha, but RTO wala bhi mujhe karna hai kya? Thoda confuse hua.', 'I get that I fix the payment, but do I have to do the RTO one too? I got a bit confused.', 'BM1', 'Parallel', 'New'],
-  ['Progress bar accha hai, ek nazar mein samajh aata hai case kahan atka hai.', 'The progress bar is good. One look and you know where the case is stuck.', 'BM2', 'Preference', 'New'],
-  ['Mujhe har baar call karna padta tha, isme likha hota hai kiske paas hai.', 'I had to call every time. This one says who has it.', 'BM3', 'Preference', 'New']
+  ['Payment wala fix karna hai samjha, but RTO wala bhi mujhe karna hai kya? Thoda confuse hua.', 'I get that I fix the payment, but do I have to do the RTO one too? I got a bit confused.', 'BM1', 'Parallel', 'New']
 ];
 $('quotes').innerHTML = Q.map(function (q) {
   return '<figure class="qt"><blockquote style="margin:0" class="o" lang="hi-Latn">“' + esc(q[0]) + '”</blockquote><p class="e">' + esc(q[1]) + '</p><figcaption class="w">' + esc(q[2]) + ' · ' + esc(q[3]) + ' <i class="' + (q[4] === 'New' ? 'n' : '') + '">' + q[4] + ' card</i></figcaption></figure>';
 }).join('');
+/* ---------- glossary: definitions for screen readers ---------- */
+document.querySelectorAll('.gl').forEach(function (g) { var v = document.createElement('span'); v.className = 'vh'; v.textContent = ' (' + g.getAttribute('data-g') + ')'; g.appendChild(v); });
+/* ---------- phone: old or new card ---------- */
+document.querySelectorAll('.pick').forEach(function (seg) {
+  var tgt = $(seg.getAttribute('data-for'));
+  seg.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    tgt.setAttribute('data-show', b.getAttribute('data-show'));
+    seg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  });
+});
 /* ---------- reading mode ---------- */
 var TS = [
-  ['S1', 'Bypass waiting', 1, 0, 1], ['S2', 'Bypass rejected', 2, 0, 1], ['S3', 'Filed, with Doc Checker', 3, .75, .92],
-  ['S4', 'Doc Checker discrepancy', 4, .5, .92], ['S5', 'RTO pendency', 7, .75, 1], ['S6', 'Payment flagged, RTO running', 9, 0, .75], ['S7', 'TU signed', 8, .25, .92]
+  ['S1', 'Approval pending', 1, 0, 1], ['S2', 'Approval rejected', 2, 0, 1], ['S3', 'Filed, being checked', 3, .75, .92],
+  ['S4', 'Details flagged', 4, .5, .92], ['S5', 'Transfer needs documents', 7, .75, 1], ['S6', 'Payment flagged, transfer running', 9, 0, .75], ['S7', 'Sale papers signed', 8, .25, .92]
 ];
 var tlc = $('tlChips'), tli = 1;
 tlc.innerHTML = TS.map(function (t, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === tli) + '"><b>' + t[0] + '</b>' + esc(t[1]) + '</button>'; }).join('');
@@ -895,7 +970,7 @@ function showTl(i, anim) {
   $('tlNV').textContent = v[3];
   var sc = $('tlScore');
   if (!sc.firstChild) sc.innerHTML = '<span class="cap" id="tlCap"></span><span>Old card</span><span class="tr"><i id="tlBo" style="background:var(--old);width:0"></i></span><span class="v" id="tlVo"></span><span>New card</span><span class="tr"><i id="tlBn" style="background:var(--green);width:0"></i></span><span class="v" id="tlVn" style="color:var(--green)"></span>';
-  $('tlCap').textContent = t[0] + ' · ' + t[1] + ' · knew what to do next (6 BMs each)';
+  $('tlCap').textContent = t[0] + ' · ' + t[1] + ' · named the right next step (6 BMs each)';
   $('tlBo').style.width = Math.max(1.5, t[3] * 100) + '%'; $('tlBn').style.width = (t[4] * 100) + '%';
   $('tlVo').textContent = pct(t[3]); $('tlVn').textContent = pct(t[4]);
   if (anim) flash($('tlNew'));
