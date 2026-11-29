@@ -64,7 +64,7 @@ export function EmbeddedCaseStudy({ slug, title, skin = true }: { slug: string; 
       const a = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null;
       if (!a) return;
       const href = a.getAttribute('href') || '';
-      if (href.startsWith('/') && !href.startsWith('//')) { e.preventDefault(); navigate(href.replace(/[?&]v=tldr\b/, '')); }
+      if (href.startsWith('/') && !href.startsWith('//')) { e.preventDefault(); navigate(href); }
       else if (/^https?:/.test(href)) a.target = '_blank';
     }, true);
     // Scroll position → the shell (the header's frosted band and the progress line).

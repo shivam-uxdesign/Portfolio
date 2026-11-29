@@ -26,6 +26,7 @@ const EASE_OUT = 'cubic-bezier(.33, 1, .68, 1)';
 const EASE_IN = 'cubic-bezier(.32, 0, .67, 0)';
 const EASE_IN_OUT = 'cubic-bezier(.65, 0, .35, 1)';
 const reduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const TLDR_PARAM = /[?&]v=tldr\b/;
 
 const YANKED: Face = { eyes: 'closed', mouth: 'o', brows: 'up' };
 const FLYING: Face = { eyes: 'happy', mouth: 'laugh' };
@@ -245,7 +246,8 @@ export function RootLayout() {
   // Route changed.
   useLayoutEffect(() => {
     if (isHome) { settleHome(); return; }
-    site.set({ tldr: false });
+    // A link can open a page on its summary: ?v=tldr (e.g. the links sent with job applications).
+    site.set({ tldr: TLDR_PARAM.test(window.location.search) });
     window.scrollTo(0, 0);
     pageScroll.set(0, 0);
     if (trip.current?.dir === 'out') {
@@ -255,6 +257,16 @@ export function RootLayout() {
       settleOut();
     }
   }, [path, isHome, settleOut, settleHome]);
+
+  // The Full / TL;DR switch → the address bar, so a copied link opens the same view.
+  useEffect(() => {
+    if (isHome || !meta?.tldr) return;
+    const on = site.get().tldr;
+    const u = new URL(window.location.href);
+    if (on === (u.searchParams.get('v') === 'tldr')) return;
+    if (on) u.searchParams.set('v', 'tldr'); else u.searchParams.delete('v');
+    window.history.replaceState(window.history.state, '', u);
+  }, [tldr, path, isHome, meta]);
 
   // Scroll → the header's frosted band (--pc-scroll, 0..1) and the progress line (--pc-progress), set straight on the card so nothing re-renders.
   // Embedded pages report from their iframe (EmbeddedCaseStudy); pages that scroll the window report from here.
