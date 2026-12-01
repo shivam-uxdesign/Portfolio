@@ -1,0 +1,37 @@
+/* The portfolio's skin for its case study pages.
+   Applied at build time (vite.config.ts → caseStudySkin) to a copy of the page, embed.html.
+
+   The contract with a page: it styles its case-study text only through the tokens below,
+   each with its own look as the default. The skin changes token values and nothing else,
+   plus a few plain element rules. No class names from any page, no !important but one.
+   Product screens inside a page use their own fonts (--app, --appd, literal names), which
+   the skin never touches. */
+
+:root {
+  /* Type: the portfolio's sans for headlines, reading text and labels. */
+  --display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --label: "Plus Jakarta Sans", system-ui, sans-serif;
+  --label-size: 11px;
+  --label-track: .09em;
+  /* Headlines one weight lighter, the portfolio's tracking. */
+  --h1-weight: 500; --h1-track: -.035em; --h1-lead: 1;
+  --h2-weight: 500; --h2-track: -.025em; --h2-lead: 1.1;
+  --kick-weight: 500;
+  --body-size: 16px;
+  /* Highlights: bold in the worn hat's text-safe colour, not a yellow marker. */
+  --mark-bg: none;
+  --mark-ink: var(--site-ink, var(--green));
+  --mark-weight: 700;
+  --mark-track: -.01em;
+  /* Colour: the portfolio's background, set on <html> by the portfolio. */
+  --paper: var(--site-bg, #fff);
+}
+
+body { -webkit-font-smoothing: antialiased; padding-top: 40px; /* room for the portfolio's bar */ }
+h3, h4 { font-weight: 600; letter-spacing: -0.01em; }
+p { font-size: 16px; line-height: 1.6; }
+@media (max-width: 640px) { body, p { font-size: 15px; } }
+
+/* The page's own chrome (reading switch, series nav): the portfolio's bar does these jobs. */
+[data-chrome] { display: none !important; }

@@ -13,27 +13,27 @@
      Layout: seven beats, each a claim headline + a working exhibit built from the real case cards. Product UI inside exhibits uses the app's own tokens (Poppins, nd-*). */
   --paper: #FBFBF8; --card: #FFFFFF; --ink: #15171C; --ink2: #2B2F37; --muted: #5E6470; --rule: #E4E6E1; --green: #00845A; --green-soft: #E4F3EC; --spark: #FFD94A; --desk: #EEF1EC;
   --red: #C0392B; --red-soft: #FBEAE8; --blue: #1D4ED8; --amber: #B7791F; --old: #9AA1AC;
-  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif; --body: "Source Serif 4", Georgia, serif; --mono: "JetBrains Mono", ui-monospace, monospace; --app: "Poppins", system-ui, sans-serif;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif; --body: "Source Serif 4", Georgia, serif; --mono: "JetBrains Mono", ui-monospace, monospace; --label: var(--mono); --app: "Poppins", system-ui, sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box }
 html { -webkit-text-size-adjust: 100% }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18.5px/1.6 var(--body) }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--body-size, 18.5px)/1.6 var(--body) }
 img { max-width: 100%; height: auto; display: block }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px }
 .col { max-width: 660px; display: grid; gap: 14px }
 h1, h2, h3, h4 { font-family: var(--display); margin: 0; text-wrap: balance }
 p { margin: 0 }
-.label { font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+.label { font: 500 var(--label-size, 12px)/1.4 var(--label); letter-spacing: var(--label-track, .06em); text-transform: uppercase; color: var(--muted) }
 button { font: inherit; color: inherit }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px }
-.mark { background: linear-gradient(transparent 60%, var(--spark) 60% 92%, transparent 92%) }
+.mark { background: var(--mark-bg, linear-gradient(transparent 60%, var(--spark) 60% 92%, transparent 92%) ); color: var(--mark-ink); font-weight: var(--mark-weight); letter-spacing: var(--mark-track)}
 .num { font-variant-numeric: tabular-nums }
 
 /* Hero */
 .hero { padding: 60px 0 52px; display: grid; grid-template-columns: 1.1fr .9fr; grid-template-areas: "a pair" "b pair" "strip strip"; gap: 18px 44px; align-items: center; border-bottom: 1px solid var(--rule) }
-.hero h1 { font-size: clamp(44px, 7vw, 88px); font-weight: 800; line-height: .94; letter-spacing: -.04em }
-.hero .kick { font: 700 clamp(21px, 2.4vw, 28px)/1.22 var(--display); letter-spacing: -.015em; margin-top: 20px; max-width: 24ch }
+.hero h1 { font-size: clamp(44px, 7vw, 88px); font-weight: var(--h1-weight, 800); line-height: var(--h1-lead, .94); letter-spacing: var(--h1-track, -.04em) }
+.hero .kick { font: var(--kick-weight, 700) clamp(21px, 2.4vw, 28px)/1.22 var(--display); letter-spacing: -.015em; margin-top: 20px; max-width: 24ch }
 .hero .dek { margin-top: 14px; font-size: 19px; line-height: 1.5; color: var(--ink2); max-width: 40ch }
 .meta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px 26px }
 .meta div { display: grid; gap: 2px } .meta b { font: 600 15px/1.3 var(--display) }
@@ -52,7 +52,7 @@ section > *, .sub > *, .desk > *, .scrub > *, .tix > *, .sitx > *, .anat > *, .a
 .sub { grid-template-columns: minmax(0, 1fr) }
 .beat { display: flex; gap: 14px; align-items: baseline }
 .beat .n { font: 800 15px var(--display); color: var(--green) }
-h2 { font-size: clamp(32px, 4.4vw, 50px); font-weight: 800; letter-spacing: -.03em; line-height: 1.02 }
+h2 { font-size: clamp(32px, 4.4vw, 50px); font-weight: var(--h2-weight, 800); letter-spacing: var(--h2-track, -.03em); line-height: var(--h2-lead, 1.02) }
 h3 { font-size: 23px; font-weight: 700; letter-spacing: -.015em }
 .sub { display: grid; gap: 18px; margin-top: 22px }
 .sub .col p { font-size: 17.5px }
@@ -228,7 +228,7 @@ table.btns td:last-child { font: 600 13px var(--app); color: #0F5FD6; white-spac
 /* 05 evolution */
 .evo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
 .ver { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 18px; display: grid; gap: 12px; align-content: start }
-.ver .k { font: 500 11.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted) }
+.ver .k { font: 500 var(--label-size, 11.5px) var(--label); letter-spacing: var(--label-track, .05em); text-transform: uppercase; color: var(--muted) }
 .ver h4 { font: 800 20px/1.2 var(--display); letter-spacing: -.015em }
 .ver p { font-size: 15.5px; line-height: 1.45; color: var(--ink2) }
 .mini { background: #F2F4F7; border-radius: 12px; padding: 12px; font-family: var(--app); display: grid; gap: 8px }
@@ -367,7 +367,7 @@ footer { padding: 30px 0 60px; font: 500 12.5px/1.6 var(--mono); color: var(--mu
 .modebar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; background: rgba(251,251,248,.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule) }
 .tl { padding: 44px 0 64px; display: grid; gap: 30px }
 .tl-head { display: grid; gap: 14px; max-width: 760px }
-.tl-head h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 800; line-height: .95; letter-spacing: -.04em }
+.tl-head h1 { font-size: clamp(40px, 6vw, 72px); font-weight: var(--h1-weight, 800); line-height: var(--h1-lead, .95); letter-spacing: var(--h1-track, -.04em) }
 .tl-lede { font: 700 clamp(20px, 2.3vw, 26px)/1.3 var(--display); letter-spacing: -.015em }
 .tl-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px }
 .tl-try { background: var(--desk); border-radius: 22px; padding: clamp(14px, 2.8vw, 28px); display: grid; gap: 18px }
@@ -388,18 +388,16 @@ footer { padding: 30px 0 60px; font: 500 12.5px/1.6 var(--mono); color: var(--mu
 .tl-cards .tag i { width: 8px; height: 8px; border-radius: 50% }
 .tl-story { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; max-width: 860px }
 .tl-story li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 18px; padding: 14px 0; border-top: 1px solid var(--rule) }
-.tl-story .k { font: 500 12px/1.9 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--green) }
+.tl-story .k { font: 500 var(--label-size, 12px)/1.9 var(--label); letter-spacing: var(--label-track, .06em); text-transform: uppercase; color: var(--green) }
 .tl-story p { font-size: 17.5px; line-height: 1.5 }
 @media (max-width: 900px) { .tl-nums { grid-template-columns: 1fr 1fr } }
 @media (max-width: 640px) { .tl-nums, .tl-cards { grid-template-columns: 1fr } .tl-chips button b { display: none } .tl-chips { flex-wrap: wrap } .tl-chips button { flex: none } .tl-story li { grid-template-columns: 1fr; gap: 4px } .modebar .label { display: none } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
 </style>
-<script>/* Inside the portfolio: put its skin on now, not after every image and font has loaded. */
-if (/[?&]embed=1/.test(location.search)) { var s = document.createElement('link'); s.rel = 'stylesheet'; s.href = '/case-studies/skin.css'; s.id = 'pf-skin'; document.head.appendChild(s) }</script>
 </head>
 <body>
 <main class="wrap">
-<div class="modebar">
+<div class="modebar" data-chrome>
   <span class="label">Sales case card · case study</span>
   <div class="seg" role="group" aria-label="Reading mode"><button type="button" data-mode="full" aria-pressed="true">Full story</button><button type="button" data-mode="tldr" aria-pressed="false">TL;DR · 1 min</button></div>
 </div>

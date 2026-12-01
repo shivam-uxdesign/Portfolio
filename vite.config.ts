@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import { PAGES, SITE_TITLE } from './src/lib/pages'
+import { caseStudySkin } from './src/case-studies/skinPlugin'
 
 // After the build, write a static copy of index.html for every page with that page's own title,
 // description, canonical URL and share image (link previews and search engines don't run JavaScript),
@@ -66,6 +67,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     staticPages(),
+    caseStudySkin(),
   ],
   resolve: {
     alias: {

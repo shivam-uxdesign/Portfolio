@@ -3,11 +3,12 @@ import { useNavigate } from 'react-router';
 import { site, useSite } from '../../../lib/site';
 import { PAL } from '../hats/hatsData';
 import { pageScroll } from '../../../lib/pageScroll';
-import { caseStudyUrl } from '../../../lib/prefetchCaseStudy';
+import { caseStudyUrl } from '../../../lib/caseStudies';
 
 // A finished case study page (public/case-studies/<slug>/index.html), shown
 // whole inside the portfolio. Same origin, so the portfolio can:
-//  - add its skin (skin.css) and theme colours,
+//  - theme it: the skinned pages come as embed.html with the skin built in
+//    (src/case-studies/skin.css); the shell adds the worn hat's colours,
 //  - drive the page's own Full / TL;DR switch from the bar (and follow it back),
 //  - turn the page's links to other case studies into in-app navigation.
 const READ_MODE = (doc: Document): 'full' | 'tldr' => {
@@ -24,7 +25,7 @@ function setMode(doc: Document, m: 'full' | 'tldr') {
   doc.defaultView?.scrollTo(0, 0);
 }
 
-export function EmbeddedCaseStudy({ slug, title, skin = true }: { slug: string; title: string; skin?: boolean }) {
+export function EmbeddedCaseStudy({ slug, title }: { slug: string; title: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
   const navigate = useNavigate();
   const tldr = useSite(s => s.tldr);
@@ -51,13 +52,6 @@ export function EmbeddedCaseStudy({ slug, title, skin = true }: { slug: string; 
     const frame = ref.current, doc = frame?.contentDocument, win = frame?.contentWindow;
     if (!frame || !doc || !win) return;
     setLoaded(true);
-    // A page with its own identity (skin = false) keeps its own type, colours and sections; the shell still drives its mode and links.
-    // The page puts the skin on itself while it parses (#pf-skin); this is the fallback.
-    if (skin && !doc.getElementById('pf-skin')) {
-      const link = doc.createElement('link');
-      link.rel = 'stylesheet'; link.href = '/case-studies/skin.css';
-      doc.head.appendChild(link);
-    }
     const cs = getComputedStyle(frame);
     doc.documentElement.style.setProperty('--site-bg', cs.getPropertyValue('--background').trim() || '#fff');
     const h = site.get().hat;

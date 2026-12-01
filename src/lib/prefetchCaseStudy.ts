@@ -1,9 +1,9 @@
+import { caseStudyUrl } from './caseStudies';
+
 // Warm a case study before it's tapped: the route's code and the page itself.
 // A plain fetch (not <link rel=prefetch>, which iOS doesn't do) fills the HTTP cache,
 // so the iframe's request becomes a quick revalidation instead of a full download.
 const done = new Set<string>();
-
-export const caseStudyUrl = (slug: string) => `/case-studies/${slug}/index.html?embed=1`;
 
 export function prefetchCaseStudy(link: string) {
   const m = /^\/case-study\/([\w-]+)$/.exec(link);
