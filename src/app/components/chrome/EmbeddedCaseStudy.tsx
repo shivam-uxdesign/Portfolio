@@ -25,6 +25,18 @@ function setMode(doc: Document, m: 'full' | 'tldr') {
   doc.defaultView?.scrollTo(0, 0);
 }
 
+// The worn hat's colours and the portfolio's background, onto the case study's <html>.
+// False while the frame still holds its placeholder about:blank document.
+function themeFrame(frame: HTMLIFrameElement | null): boolean {
+  const doc = frame?.contentDocument, el = doc?.documentElement;
+  if (!frame || !el || !doc.URL.includes('/case-studies/')) return false;
+  const h = site.get().hat;
+  el.style.setProperty('--site-bg', getComputedStyle(frame).getPropertyValue('--background').trim() || '#fff');
+  el.style.setProperty('--site-primary', PAL[h].accent);
+  el.style.setProperty('--site-ink', PAL[h].ink);
+  return true;
+}
+
 export function EmbeddedCaseStudy({ slug, title }: { slug: string; title: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
   const navigate = useNavigate();
@@ -32,15 +44,15 @@ export function EmbeddedCaseStudy({ slug, title }: { slug: string; title: string
   const hat = useSite(s => s.hat);
   const [loaded, setLoaded] = useState(false);
 
-  // Theme into the page.
+  // Theme into the page: on every hat change, and as soon as the page's document exists,
+  // so highlights paint in the hat's colour from the start, not only after every image has loaded.
+  useEffect(() => { themeFrame(ref.current); }, [hat]);
   useEffect(() => {
-    const doc = ref.current?.contentDocument;
-    if (!doc?.documentElement) return;
-    const root = getComputedStyle(ref.current!);
-    doc.documentElement.style.setProperty('--site-bg', root.getPropertyValue('--background').trim() || '#fff');
-    doc.documentElement.style.setProperty('--site-primary', PAL[hat].accent);
-    doc.documentElement.style.setProperty('--site-ink', PAL[hat].ink);
-  }, [hat]);
+    let raf = 0;
+    const watch = () => { if (!themeFrame(ref.current)) raf = requestAnimationFrame(watch); };
+    raf = requestAnimationFrame(watch);
+    return () => cancelAnimationFrame(raf);
+  }, [slug]);
 
   // Bar → page.
   useEffect(() => {
@@ -52,11 +64,7 @@ export function EmbeddedCaseStudy({ slug, title }: { slug: string; title: string
     const frame = ref.current, doc = frame?.contentDocument, win = frame?.contentWindow;
     if (!frame || !doc || !win) return;
     setLoaded(true);
-    const cs = getComputedStyle(frame);
-    doc.documentElement.style.setProperty('--site-bg', cs.getPropertyValue('--background').trim() || '#fff');
-    const h = site.get().hat;
-    doc.documentElement.style.setProperty('--site-primary', PAL[h].accent);
-    doc.documentElement.style.setProperty('--site-ink', PAL[h].ink);
+    themeFrame(frame); // in case the early pass didn't get there
     // Links: other pages of this site navigate the app; outside links open a tab.
     doc.addEventListener('click', e => {
       const a = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null;
