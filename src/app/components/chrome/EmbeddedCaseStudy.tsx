@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { site, useSite } from '../../../lib/site';
 import { PAL } from '../hats/hatsData';
 import { pageScroll } from '../../../lib/pageScroll';
+import { caseStudyUrl } from '../../../lib/prefetchCaseStudy';
 
 // A finished case study page (public/case-studies/<slug>/index.html), shown
 // whole inside the portfolio. Same origin, so the portfolio can:
@@ -28,6 +29,7 @@ export function EmbeddedCaseStudy({ slug, title, skin = true }: { slug: string; 
   const navigate = useNavigate();
   const tldr = useSite(s => s.tldr);
   const hat = useSite(s => s.hat);
+  const [loaded, setLoaded] = useState(false);
 
   // Theme into the page.
   useEffect(() => {
@@ -48,8 +50,10 @@ export function EmbeddedCaseStudy({ slug, title, skin = true }: { slug: string; 
   const onLoad = () => {
     const frame = ref.current, doc = frame?.contentDocument, win = frame?.contentWindow;
     if (!frame || !doc || !win) return;
+    setLoaded(true);
     // A page with its own identity (skin = false) keeps its own type, colours and sections; the shell still drives its mode and links.
-    if (skin) {
+    // The page puts the skin on itself while it parses (#pf-skin); this is the fallback.
+    if (skin && !doc.getElementById('pf-skin')) {
       const link = doc.createElement('link');
       link.rel = 'stylesheet'; link.href = '/case-studies/skin.css';
       doc.head.appendChild(link);
@@ -82,13 +86,24 @@ export function EmbeddedCaseStudy({ slug, title, skin = true }: { slug: string; 
     if (site.get().tldr) setMode(doc, 'tldr'); else sync();
   };
 
+  // The frame is see-through until the page paints its own background over this,
+  // so a slow connection shows "loading", never a blank white screen.
   return (
-    <iframe
-      ref={ref}
-      className="pc-frame"
-      src={`/case-studies/${slug}/index.html?embed=1`}
-      title={title}
-      onLoad={onLoad}
-    />
+    <>
+      {!loaded && (
+        <div className="pc-loading" role="status">
+          <span className="pc-loading-title">{title.replace(/ case study$/, '')}</span>
+          <span className="pc-loading-bar" aria-hidden="true" />
+          <span className="sr-only">Loading</span>
+        </div>
+      )}
+      <iframe
+        ref={ref}
+        className="pc-frame"
+        src={caseStudyUrl(slug)}
+        title={title}
+        onLoad={onLoad}
+      />
+    </>
   );
 }

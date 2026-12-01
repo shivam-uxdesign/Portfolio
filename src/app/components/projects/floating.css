@@ -62,9 +62,11 @@
 
 /* Impact on the floating cards */
 .fd-big { font-size: 21px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; color: var(--em); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+/* A long figure ("175 screens · 112 graphics") steps down and may wrap, never runs off the card. */
+.fd-big-sm { font-size: 16px; white-space: normal; text-wrap: balance; }
 .fd-sub { font-size: 12px; line-height: 1.3; color: var(--muted-foreground); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 @media (max-height: 700px) { .fd-sub { display: none; } }
 @media (max-height: 800px) { .fd-four .fd-sub { display: none; } }
 /* Never let a short row squash the title to nothing: the number needs its project name. */
 .fd-meta > * { flex-shrink: 0; }
-@media (max-height: 800px) { .fd-four .fd-big { font-size: 19px; } .fd-four .fd-title { -webkit-line-clamp: 1; } }
+@media (max-height: 800px) { .fd-four .fd-big:not(.fd-big-sm) { font-size: 19px; } .fd-four .fd-title { -webkit-line-clamp: 1; } }

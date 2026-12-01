@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { trackEvent } from '../../lib/analytics';
+import { prefetchCaseStudy } from '../../lib/prefetchCaseStudy';
 import './workplay.css';
 import { ProjectStacks } from './projects/ProjectStacks';
 import { FloatingDeck } from './projects/FloatingDeck';
@@ -50,8 +51,9 @@ function PhoneStacks({ work, play }: { work: WorkItem[]; play: PlayItem[] }) {
   const [open, setOpen] = useState<{ id: ProjectGroupId; from: DOMRect; trigger: HTMLElement } | null>(null);
   const onOpen = useCallback((id: ProjectGroupId, from: DOMRect, trigger: HTMLElement) => {
     setOpen({ id, from, trigger });
+    if (id === 'work') work.forEach(p => !p.external && prefetchCaseStudy(p.link));
     trackEvent('project_stack_opened', { stack: id });
-  }, []);
+  }, [work]);
   const onClose = useCallback(() => setOpen(o => { o?.trigger.focus({ preventScroll: true }); return null; }), []);
   const group = open && groups.find(g => g.id === open.id);
   const headRef = useRef<HTMLDivElement>(null);
@@ -75,7 +77,7 @@ function EntryLink({ e, className, children }: { e: Entry; className: string; ch
   const onClick = () => trackEvent('project_open', { side: e.side, link: e.to });
   return e.external
     ? <a href={e.to} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick} draggable={false}>{children}</a>
-    : <Link to={e.to} className={className} onClick={onClick} draggable={false}>{children}</Link>;
+    : <Link to={e.to} className={className} onClick={onClick} onPointerEnter={() => prefetchCaseStudy(e.to)} onFocus={() => prefetchCaseStudy(e.to)} draggable={false}>{children}</Link>;
 }
 
 function Feature({ e }: { e: Entry }) {

@@ -96,7 +96,14 @@
 @media (prefers-reduced-motion: reduce) { .pc-tldr { animation: none; } }
 
 /* An embedded case study fills the screen under the bar and scrolls itself. */
-.pc-frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--background); }
+.pc-frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+/* Under the frame while the page arrives; the page's own background covers it on first paint. Shows only if that takes a moment. */
+.pc-loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 24px; background: var(--background); animation: pc-fade .3s ease .35s both; }
+.pc-loading-title { font-size: 22px; font-weight: 500; letter-spacing: -.025em; color: var(--foreground); text-align: center; }
+.pc-loading-bar { position: relative; width: 120px; height: 3px; border-radius: 3px; overflow: hidden; background: var(--border); }
+.pc-loading-bar::after { content: ""; position: absolute; inset: 0; width: 40%; border-radius: inherit; background: var(--foreground); animation: pc-slide 1.1s ease-in-out infinite; }
+@keyframes pc-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .pc-loading { animation: none; } .pc-loading-bar::after { animation-duration: 2.4s; } }
 
 
 /* ── Sticker outline on his head: dark pages only, the whole silhouette (hat included) ──

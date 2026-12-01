@@ -2367,6 +2367,8 @@ html { scroll-padding-top: 70px }
 .kx-next a > span:last-child { font-size: 15px; color: var(--muted) }
 
 </style>
+<script>/* Inside the portfolio: put its skin on now, not after every image and font has loaded. */
+if (/[?&]embed=1/.test(location.search)) { var s = document.createElement('link'); s.rel = 'stylesheet'; s.href = '/case-studies/skin.css'; s.id = 'pf-skin'; document.head.appendChild(s) }</script>
 </head>
 <body>
 <nav class="sys" aria-label="The design kitchen"><div class="wrap"><span class="lab">Case study · Rupyy</span><a href="/case-study/design-kitchen" aria-current="page"><i style="background:#FFD94A"></i>The design kitchen</a></div></nav>

@@ -394,6 +394,8 @@ footer { padding: 30px 0 60px; font: 500 12.5px/1.6 var(--mono); color: var(--mu
 @media (max-width: 640px) { .tl-nums, .tl-cards { grid-template-columns: 1fr } .tl-chips button b { display: none } .tl-chips { flex-wrap: wrap } .tl-chips button { flex: none } .tl-story li { grid-template-columns: 1fr; gap: 4px } .modebar .label { display: none } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
 </style>
+<script>/* Inside the portfolio: put its skin on now, not after every image and font has loaded. */
+if (/[?&]embed=1/.test(location.search)) { var s = document.createElement('link'); s.rel = 'stylesheet'; s.href = '/case-studies/skin.css'; s.id = 'pf-skin'; document.head.appendChild(s) }</script>
 </head>
 <body>
 <main class="wrap">
